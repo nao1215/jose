@@ -12,6 +12,7 @@ on:
       - '**.go'
       - go.mod
       - go.sum
+      - .github/workflows/mutation.yml
 
 permissions:
   contents: read
