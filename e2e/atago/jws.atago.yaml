@@ -19,7 +19,7 @@ scenarios:
     steps:
       - &payload
         fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - &genec
         run:
@@ -286,7 +286,7 @@ scenarios:
       - *payload
       - &octkid
         fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk --output token.jws payload.json
@@ -304,7 +304,7 @@ scenarios:
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk --output token.jws payload.json
       - fixture:
-          file: other.jwk
+          path: other.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"other-key"}'
       - run:
           command: jose jws verify --match-kid --key other.jwk token.jws
@@ -384,7 +384,7 @@ scenarios:
   - name: parse reports a parse error on a non-JWS file
     steps:
       - fixture:
-          file: bad.txt
+          path: bad.txt
           content: "this is not a jws token"
       - run:
           command: jose jws parse bad.txt
@@ -400,10 +400,10 @@ scenarios:
   - name: parse rejects a token with two segments
     steps:
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
@@ -425,7 +425,7 @@ scenarios:
             stdout:
               matches: '\.([^.]+)$'
       - fixture:
-          file: token.jws
+          path: token.jws
           content: '${h}.${p}'
       - run:
           command: jose jws parse token.jws
@@ -439,10 +439,10 @@ scenarios:
   - name: parse rejects a token with four segments
     steps:
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
@@ -464,7 +464,7 @@ scenarios:
             stdout:
               matches: '\.([^.]+)$'
       - fixture:
-          file: token.jws
+          path: token.jws
           content: '${h}.${p}.${s}.extra'
       - run:
           command: jose jws parse token.jws
@@ -478,10 +478,10 @@ scenarios:
   - name: parse rejects a header that is not base64url
     steps:
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
@@ -503,7 +503,7 @@ scenarios:
             stdout:
               matches: '\.([^.]+)$'
       - fixture:
-          file: token.jws
+          path: token.jws
           content: '!!!.${p}.${s}'
       - run:
           command: jose jws parse token.jws
@@ -517,10 +517,10 @@ scenarios:
   - name: parse rejects an empty header segment
     steps:
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
@@ -542,7 +542,7 @@ scenarios:
             stdout:
               matches: '\.([^.]+)$'
       - fixture:
-          file: token.jws
+          path: token.jws
           content: '.${p}.${s}'
       - run:
           command: jose jws parse token.jws
@@ -557,7 +557,7 @@ scenarios:
     steps:
       # An empty input is an error, not an empty payload.
       - fixture:
-          file: token.jws
+          path: token.jws
           content: ''
       - run:
           command: jose jws parse -
@@ -575,10 +575,10 @@ scenarios:
       # parse does not verify, so alg none with an empty signature segment
       # decodes. verify is what refuses it, below.
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
@@ -600,7 +600,7 @@ scenarios:
             stdout:
               matches: '\.([^.]+)$'
       - fixture:
-          file: token.jws
+          path: token.jws
           content: 'eyJhbGciOiJub25lIn0.${p}.'
       - run:
           command: jose jws parse token.jws
@@ -620,10 +620,10 @@ scenarios:
   - name: parse prints a payload that is not JSON
     steps:
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.txt
+          path: payload.txt
           content: 'Hello, JOSE!'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk --output token.jws payload.txt
@@ -645,10 +645,10 @@ scenarios:
   - name: parse prints a payload with non-ASCII text unchanged
     steps:
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.txt
+          path: payload.txt
           content: '{"name":"日本語 😀"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk --output token.jws payload.txt
@@ -670,10 +670,10 @@ scenarios:
   - name: parse prints a payload that is a JSON array
     steps:
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.txt
+          path: payload.txt
           content: '[1,"two",{"three":3}]'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk --output token.jws payload.txt
@@ -697,10 +697,10 @@ scenarios:
   - name: verify accepts the token the tampering cases start from
     steps:
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
@@ -722,7 +722,7 @@ scenarios:
             stdout:
               matches: '\.([^.]+)$'
       - fixture:
-          file: token.jws
+          path: token.jws
           content: '${h}.${p}.${s}'
       - run:
           command: jose jws verify --algorithm HS256 --key oct.jwk token.jws
@@ -735,10 +735,10 @@ scenarios:
     steps:
       # The payload says mallory; the signature was made over alice.
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
@@ -760,7 +760,7 @@ scenarios:
             stdout:
               matches: '\.([^.]+)$'
       - fixture:
-          file: token.jws
+          path: token.jws
           content: '${h}.eyJzdWIiOiJtYWxsb3J5In0.${s}'
       - run:
           command: jose jws verify --algorithm HS256 --key oct.jwk token.jws
@@ -776,10 +776,10 @@ scenarios:
       # A well-formed signature of the same length, made with the same key over
       # another message.
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
@@ -801,7 +801,7 @@ scenarios:
             stdout:
               matches: '\.([^.]+)$'
       - fixture:
-          file: mallory.json
+          path: mallory.json
           content: '{"sub":"mallory"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk mallory.json
@@ -813,7 +813,7 @@ scenarios:
             stdout:
               matches: '\.([^.]+)$'
       - fixture:
-          file: token.jws
+          path: token.jws
           content: '${h}.${p}.${other}'
       - run:
           command: jose jws verify --algorithm HS256 --key oct.jwk token.jws
@@ -829,10 +829,10 @@ scenarios:
       # The key and the signature are right; only the algorithm the caller
       # expects differs.
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
@@ -854,7 +854,7 @@ scenarios:
             stdout:
               matches: '\.([^.]+)$'
       - fixture:
-          file: token.jws
+          path: token.jws
           content: '${h}.${p}.${s}'
       - run:
           command: jose jws verify --algorithm HS384 --key oct.jwk token.jws
@@ -870,10 +870,10 @@ scenarios:
   - name: verify refuses an unsecured token
     steps:
       - fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
@@ -895,7 +895,7 @@ scenarios:
             stdout:
               matches: '\.([^.]+)$'
       - fixture:
-          file: token.jws
+          path: token.jws
           content: 'eyJhbGciOiJub25lIn0.${p}.'
       - run:
           command: jose jws verify --algorithm HS256 --key oct.jwk token.jws

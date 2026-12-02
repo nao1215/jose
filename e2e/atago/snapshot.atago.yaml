@@ -50,7 +50,7 @@ scenarios:
     steps:
       - &eckey
         fixture:
-          file: ec.jwk
+          path: ec.jwk
           content: |
             {
                 "crv": "P-256",
@@ -62,7 +62,7 @@ scenarios:
             }
       - &edkey
         fixture:
-          file: ed.jwk
+          path: ed.jwk
           content: |
             {
                 "alg": "EdDSA",
@@ -91,7 +91,7 @@ scenarios:
       - *edkey
       - &octkey
         fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: |
             {
                 "alg": "HS256",
@@ -101,7 +101,7 @@ scenarios:
             }
       - &payload
         fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm EdDSA --key ed.jwk payload.json
@@ -136,7 +136,7 @@ scenarios:
       # payload encoding or the signing input shows up as a diff here.
       - *payload
       - fixture:
-          file: oct384.jwk
+          path: oct384.jwk
           content: |
             {
                 "alg": "HS384",
@@ -145,7 +145,7 @@ scenarios:
                 "kty": "oct"
             }
       - fixture:
-          file: oct512.jwk
+          path: oct512.jwk
           content: |
             {
                 "alg": "HS512",
@@ -154,7 +154,7 @@ scenarios:
                 "kty": "oct"
             }
       - fixture:
-          file: rsa.jwk
+          path: rsa.jwk
           content: |
             {
                 "alg": "RS256",

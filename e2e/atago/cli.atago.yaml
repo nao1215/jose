@@ -328,10 +328,10 @@ scenarios:
     steps:
       - &shortoct
         fixture:
-          file: oct.jwk
+          path: oct.jwk
           content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jws sign --algorithm HS256 --key oct.jwk --key-format json --header '{"typ":"JWT"}' --output long.jws payload.json
@@ -350,7 +350,7 @@ scenarios:
           exit_code: 0
           file:
             path: verified.json
-            equals: '{"sub":"alice"}'
+            equals_bytes: '{"sub":"alice"}'
       - run:
           command: jose jws verify -m -k oct.jwk short.jws
       - assert:
@@ -455,7 +455,7 @@ scenarios:
       - run:
           command: jose jwk generate -t RSA -s 2048 -o rsa.jwk
       - fixture:
-          file: message.txt
+          path: message.txt
           content: hello jose
       - run:
           command: jose jwe encrypt -K RSA-OAEP -c A256GCM -k rsa.jwk -F json -z -o message.jwe message.txt
@@ -467,7 +467,7 @@ scenarios:
           exit_code: 0
           file:
             path: plain.txt
-            equals: hello jose
+            equals_bytes: hello jose
 
   - name: the -h flag prints the same help as --help
     steps:

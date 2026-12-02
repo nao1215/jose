@@ -87,7 +87,7 @@ scenarios:
   - name: "reference: the jwk thumbprint example"
     steps:
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"OKP","crv":"Ed25519","x":"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}'
       - run:
           shell: true
@@ -142,7 +142,7 @@ scenarios:
   - name: "reference: --key-format pem reads PKCS #1 and public key PEM"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           shell: true
@@ -168,7 +168,7 @@ scenarios:
   - name: "reference: --match-kid verifies without --algorithm"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --kid key-1 --alg ES256 --output key.jwk
@@ -184,7 +184,7 @@ scenarios:
   - name: "reference: --match-kid needs alg on the key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --kid key-1 --output key.jwk
@@ -265,7 +265,7 @@ scenarios:
   - name: "reference: sign copies the kid of the key into the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --kid s-1 --alg HS256 --output hmac.jwk
@@ -281,7 +281,7 @@ scenarios:
   - name: "reference: jwe decrypt reads the key encryption from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --alg RSA-OAEP-256 --use enc --output rsa.jwk

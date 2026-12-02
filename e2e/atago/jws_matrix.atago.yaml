@@ -11,7 +11,7 @@ scenarios:
   - name: "jws ES256 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -26,7 +26,7 @@ scenarios:
   - name: "jws ES256 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -43,7 +43,7 @@ scenarios:
   - name: "jws ES256 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -60,7 +60,7 @@ scenarios:
   - name: "jws ES256 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -80,7 +80,7 @@ scenarios:
   - name: "jws ES256 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -95,7 +95,7 @@ scenarios:
   - name: "jws ES256 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -112,7 +112,7 @@ scenarios:
   - name: "jws ES256 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -128,7 +128,7 @@ scenarios:
   - name: "jws ES256 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -146,7 +146,7 @@ scenarios:
   - name: "jws ES256 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -162,7 +162,7 @@ scenarios:
   - name: "jws ES384 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-384 --output key.jwk
@@ -177,7 +177,7 @@ scenarios:
   - name: "jws ES384 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-384 --output key.jwk
@@ -194,7 +194,7 @@ scenarios:
   - name: "jws ES384 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-384 --output key.jwk
@@ -211,7 +211,7 @@ scenarios:
   - name: "jws ES384 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-384 --output key.jwk
@@ -231,7 +231,7 @@ scenarios:
   - name: "jws ES384 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-384 --output key.jwk
@@ -246,7 +246,7 @@ scenarios:
   - name: "jws ES384 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-384 --output key.jwk
@@ -263,7 +263,7 @@ scenarios:
   - name: "jws ES384 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-384 --output key.jwk
@@ -279,7 +279,7 @@ scenarios:
   - name: "jws ES384 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-384 --output key.jwk
@@ -297,7 +297,7 @@ scenarios:
   - name: "jws ES384 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-384 --output key.jwk
@@ -313,7 +313,7 @@ scenarios:
   - name: "jws ES512 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-521 --output key.jwk
@@ -328,7 +328,7 @@ scenarios:
   - name: "jws ES512 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-521 --output key.jwk
@@ -345,7 +345,7 @@ scenarios:
   - name: "jws ES512 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-521 --output key.jwk
@@ -362,7 +362,7 @@ scenarios:
   - name: "jws ES512 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-521 --output key.jwk
@@ -382,7 +382,7 @@ scenarios:
   - name: "jws ES512 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-521 --output key.jwk
@@ -397,7 +397,7 @@ scenarios:
   - name: "jws ES512 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-521 --output key.jwk
@@ -414,7 +414,7 @@ scenarios:
   - name: "jws ES512 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-521 --output key.jwk
@@ -430,7 +430,7 @@ scenarios:
   - name: "jws ES512 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-521 --output key.jwk
@@ -448,7 +448,7 @@ scenarios:
   - name: "jws ES512 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-521 --output key.jwk
@@ -464,7 +464,7 @@ scenarios:
   - name: "jws RS256 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -479,7 +479,7 @@ scenarios:
   - name: "jws RS256 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -496,7 +496,7 @@ scenarios:
   - name: "jws RS256 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -513,7 +513,7 @@ scenarios:
   - name: "jws RS256 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -533,7 +533,7 @@ scenarios:
   - name: "jws RS256 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -548,7 +548,7 @@ scenarios:
   - name: "jws RS256 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -565,7 +565,7 @@ scenarios:
   - name: "jws RS256 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -581,7 +581,7 @@ scenarios:
   - name: "jws RS256 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -599,7 +599,7 @@ scenarios:
   - name: "jws RS256 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -615,7 +615,7 @@ scenarios:
   - name: "jws RS384 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -630,7 +630,7 @@ scenarios:
   - name: "jws RS384 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -647,7 +647,7 @@ scenarios:
   - name: "jws RS384 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -664,7 +664,7 @@ scenarios:
   - name: "jws RS384 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -684,7 +684,7 @@ scenarios:
   - name: "jws RS384 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -699,7 +699,7 @@ scenarios:
   - name: "jws RS384 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -716,7 +716,7 @@ scenarios:
   - name: "jws RS384 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -732,7 +732,7 @@ scenarios:
   - name: "jws RS384 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -750,7 +750,7 @@ scenarios:
   - name: "jws RS384 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -766,7 +766,7 @@ scenarios:
   - name: "jws RS512 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -781,7 +781,7 @@ scenarios:
   - name: "jws RS512 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -798,7 +798,7 @@ scenarios:
   - name: "jws RS512 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -815,7 +815,7 @@ scenarios:
   - name: "jws RS512 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -835,7 +835,7 @@ scenarios:
   - name: "jws RS512 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -850,7 +850,7 @@ scenarios:
   - name: "jws RS512 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -867,7 +867,7 @@ scenarios:
   - name: "jws RS512 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -883,7 +883,7 @@ scenarios:
   - name: "jws RS512 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -901,7 +901,7 @@ scenarios:
   - name: "jws RS512 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -917,7 +917,7 @@ scenarios:
   - name: "jws PS256 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -932,7 +932,7 @@ scenarios:
   - name: "jws PS256 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -949,7 +949,7 @@ scenarios:
   - name: "jws PS256 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -966,7 +966,7 @@ scenarios:
   - name: "jws PS256 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -986,7 +986,7 @@ scenarios:
   - name: "jws PS256 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1001,7 +1001,7 @@ scenarios:
   - name: "jws PS256 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1018,7 +1018,7 @@ scenarios:
   - name: "jws PS256 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1034,7 +1034,7 @@ scenarios:
   - name: "jws PS256 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1052,7 +1052,7 @@ scenarios:
   - name: "jws PS256 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1068,7 +1068,7 @@ scenarios:
   - name: "jws PS384 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1083,7 +1083,7 @@ scenarios:
   - name: "jws PS384 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1100,7 +1100,7 @@ scenarios:
   - name: "jws PS384 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1117,7 +1117,7 @@ scenarios:
   - name: "jws PS384 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1137,7 +1137,7 @@ scenarios:
   - name: "jws PS384 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1152,7 +1152,7 @@ scenarios:
   - name: "jws PS384 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1169,7 +1169,7 @@ scenarios:
   - name: "jws PS384 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1185,7 +1185,7 @@ scenarios:
   - name: "jws PS384 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1203,7 +1203,7 @@ scenarios:
   - name: "jws PS384 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1219,7 +1219,7 @@ scenarios:
   - name: "jws PS512 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1234,7 +1234,7 @@ scenarios:
   - name: "jws PS512 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1251,7 +1251,7 @@ scenarios:
   - name: "jws PS512 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1268,7 +1268,7 @@ scenarios:
   - name: "jws PS512 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1288,7 +1288,7 @@ scenarios:
   - name: "jws PS512 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1303,7 +1303,7 @@ scenarios:
   - name: "jws PS512 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1320,7 +1320,7 @@ scenarios:
   - name: "jws PS512 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1336,7 +1336,7 @@ scenarios:
   - name: "jws PS512 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1354,7 +1354,7 @@ scenarios:
   - name: "jws PS512 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -1370,7 +1370,7 @@ scenarios:
   - name: "jws HS256 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -1385,7 +1385,7 @@ scenarios:
   - name: "jws HS256 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -1402,7 +1402,7 @@ scenarios:
   - name: "jws HS256 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -1419,7 +1419,7 @@ scenarios:
   - name: "jws HS256 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -1439,7 +1439,7 @@ scenarios:
   - name: "jws HS256 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -1454,7 +1454,7 @@ scenarios:
   - name: "jws HS256 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -1471,7 +1471,7 @@ scenarios:
   - name: "jws HS256 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -1487,7 +1487,7 @@ scenarios:
   - name: "jws HS256 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -1505,7 +1505,7 @@ scenarios:
   - name: "jws HS256 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -1521,7 +1521,7 @@ scenarios:
   - name: "jws HS384 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 384 --output key.jwk
@@ -1536,7 +1536,7 @@ scenarios:
   - name: "jws HS384 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 384 --output key.jwk
@@ -1553,7 +1553,7 @@ scenarios:
   - name: "jws HS384 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 384 --output key.jwk
@@ -1570,7 +1570,7 @@ scenarios:
   - name: "jws HS384 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 384 --output key.jwk
@@ -1590,7 +1590,7 @@ scenarios:
   - name: "jws HS384 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 384 --output key.jwk
@@ -1605,7 +1605,7 @@ scenarios:
   - name: "jws HS384 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 384 --output key.jwk
@@ -1622,7 +1622,7 @@ scenarios:
   - name: "jws HS384 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 384 --output key.jwk
@@ -1638,7 +1638,7 @@ scenarios:
   - name: "jws HS384 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 384 --output key.jwk
@@ -1656,7 +1656,7 @@ scenarios:
   - name: "jws HS384 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 384 --output key.jwk
@@ -1672,7 +1672,7 @@ scenarios:
   - name: "jws HS512 signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 512 --output key.jwk
@@ -1687,7 +1687,7 @@ scenarios:
   - name: "jws HS512 signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 512 --output key.jwk
@@ -1704,7 +1704,7 @@ scenarios:
   - name: "jws HS512 verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 512 --output key.jwk
@@ -1721,7 +1721,7 @@ scenarios:
   - name: "jws HS512 verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 512 --output key.jwk
@@ -1741,7 +1741,7 @@ scenarios:
   - name: "jws HS512 parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 512 --output key.jwk
@@ -1756,7 +1756,7 @@ scenarios:
   - name: "jws HS512 verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 512 --output key.jwk
@@ -1773,7 +1773,7 @@ scenarios:
   - name: "jws HS512 sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 512 --output key.jwk
@@ -1789,7 +1789,7 @@ scenarios:
   - name: "jws HS512 parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 512 --output key.jwk
@@ -1807,7 +1807,7 @@ scenarios:
   - name: "jws HS512 verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 512 --output key.jwk
@@ -1823,7 +1823,7 @@ scenarios:
   - name: "jws EdDSA signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type OKP --curve Ed25519 --output key.jwk
@@ -1838,7 +1838,7 @@ scenarios:
   - name: "jws EdDSA signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type OKP --curve Ed25519 --output key.jwk
@@ -1855,7 +1855,7 @@ scenarios:
   - name: "jws EdDSA verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type OKP --curve Ed25519 --output key.jwk
@@ -1872,7 +1872,7 @@ scenarios:
   - name: "jws EdDSA verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type OKP --curve Ed25519 --output key.jwk
@@ -1892,7 +1892,7 @@ scenarios:
   - name: "jws EdDSA parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type OKP --curve Ed25519 --output key.jwk
@@ -1907,7 +1907,7 @@ scenarios:
   - name: "jws EdDSA verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type OKP --curve Ed25519 --output key.jwk
@@ -1924,7 +1924,7 @@ scenarios:
   - name: "jws EdDSA sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type OKP --curve Ed25519 --output key.jwk
@@ -1940,7 +1940,7 @@ scenarios:
   - name: "jws EdDSA parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type OKP --curve Ed25519 --output key.jwk
@@ -1958,7 +1958,7 @@ scenarios:
   - name: "jws EdDSA verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type OKP --curve Ed25519 --output key.jwk
@@ -1974,7 +1974,7 @@ scenarios:
   - name: "jws ES256 round-trips with a PEM key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output-format pem --output key.pem
@@ -1989,7 +1989,7 @@ scenarios:
   - name: "jws ES384 round-trips with a PEM key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-384 --output-format pem --output key.pem
@@ -2004,7 +2004,7 @@ scenarios:
   - name: "jws ES512 round-trips with a PEM key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-521 --output-format pem --output key.pem
@@ -2019,7 +2019,7 @@ scenarios:
   - name: "jws RS256 round-trips with a PEM key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output-format pem --output key.pem
@@ -2034,7 +2034,7 @@ scenarios:
   - name: "jws RS384 round-trips with a PEM key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output-format pem --output key.pem
@@ -2049,7 +2049,7 @@ scenarios:
   - name: "jws RS512 round-trips with a PEM key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output-format pem --output key.pem
@@ -2064,7 +2064,7 @@ scenarios:
   - name: "jws PS256 round-trips with a PEM key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output-format pem --output key.pem
@@ -2079,7 +2079,7 @@ scenarios:
   - name: "jws PS384 round-trips with a PEM key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output-format pem --output key.pem
@@ -2094,7 +2094,7 @@ scenarios:
   - name: "jws PS512 round-trips with a PEM key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output-format pem --output key.pem
@@ -2109,7 +2109,7 @@ scenarios:
   - name: "jws EdDSA round-trips with a PEM key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type OKP --curve Ed25519 --output-format pem --output key.pem
@@ -2124,7 +2124,7 @@ scenarios:
   - name: "jws ES256 token does not verify as ES384"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -2139,7 +2139,7 @@ scenarios:
   - name: "jws ES384 token does not verify as ES512"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-384 --output key.jwk
@@ -2154,7 +2154,7 @@ scenarios:
   - name: "jws RS256 token does not verify as RS384"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -2169,7 +2169,7 @@ scenarios:
   - name: "jws RS256 token does not verify as PS256"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -2184,7 +2184,7 @@ scenarios:
   - name: "jws PS256 token does not verify as PS384"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -2199,7 +2199,7 @@ scenarios:
   - name: "jws HS256 token does not verify as HS384"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk

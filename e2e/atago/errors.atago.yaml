@@ -24,7 +24,7 @@ scenarios:
     steps:
       - &payload
         fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - &genec
         run:
@@ -78,7 +78,7 @@ scenarios:
       - *payload
       - &twokeys
         fixture:
-          file: set.jwk
+          path: set.jwk
           content: '{"keys":[{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA"},{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"}]}'
       - run:
           command: jose jws sign --algorithm HS256 --key set.jwk payload.json
