@@ -57,6 +57,7 @@ var (
 	ErrSymmetricKeyHasNoPublic  = errors.New("oct (symmetric) keys have no public key")
 	ErrKeyParametersNeedOneKey  = errors.New("--kid, --alg, and --use need exactly one input key")
 	ErrDuplicateKeyID           = errors.New("duplicate key ID (kid) across the input keys")
+	ErrComputeThumbprint        = errors.New("failed to compute JWK thumbprint")
 )
 
 // wrap return wrapping error with message.

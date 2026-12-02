@@ -392,3 +392,516 @@ scenarios:
           exit_code: { not: 0 }
           stderr:
             contains: "failed to parse message"
+
+  # ------------------------------------------------- parse: malformed tokens
+  # The malformed tokens are built from the segments of a token signed in the
+  # scenario, so no token is committed to the repository.
+
+  - name: parse rejects a token with two segments
+    steps:
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.json
+          content: '{"sub":"alice"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
+      - assert:
+          exit_code: 0
+      - store:
+          name: h
+          from:
+            stdout:
+              matches: '^([^.]+)\.'
+      - store:
+          name: p
+          from:
+            stdout:
+              matches: '^[^.]+\.([^.]+)\.'
+      - store:
+          name: s
+          from:
+            stdout:
+              matches: '\.([^.]+)$'
+      - fixture:
+          file: token.jws
+          content: '${h}.${p}'
+      - run:
+          command: jose jws parse token.jws
+      - assert:
+          exit_code: 1
+          stdout:
+            empty: true
+          stderr:
+            contains: failed to parse message
+
+  - name: parse rejects a token with four segments
+    steps:
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.json
+          content: '{"sub":"alice"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
+      - assert:
+          exit_code: 0
+      - store:
+          name: h
+          from:
+            stdout:
+              matches: '^([^.]+)\.'
+      - store:
+          name: p
+          from:
+            stdout:
+              matches: '^[^.]+\.([^.]+)\.'
+      - store:
+          name: s
+          from:
+            stdout:
+              matches: '\.([^.]+)$'
+      - fixture:
+          file: token.jws
+          content: '${h}.${p}.${s}.extra'
+      - run:
+          command: jose jws parse token.jws
+      - assert:
+          exit_code: 1
+          stdout:
+            empty: true
+          stderr:
+            contains: failed to parse message
+
+  - name: parse rejects a header that is not base64url
+    steps:
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.json
+          content: '{"sub":"alice"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
+      - assert:
+          exit_code: 0
+      - store:
+          name: h
+          from:
+            stdout:
+              matches: '^([^.]+)\.'
+      - store:
+          name: p
+          from:
+            stdout:
+              matches: '^[^.]+\.([^.]+)\.'
+      - store:
+          name: s
+          from:
+            stdout:
+              matches: '\.([^.]+)$'
+      - fixture:
+          file: token.jws
+          content: '!!!.${p}.${s}'
+      - run:
+          command: jose jws parse token.jws
+      - assert:
+          exit_code: 1
+          stdout:
+            empty: true
+          stderr:
+            contains: failed to parse message
+
+  - name: parse rejects an empty header segment
+    steps:
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.json
+          content: '{"sub":"alice"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
+      - assert:
+          exit_code: 0
+      - store:
+          name: h
+          from:
+            stdout:
+              matches: '^([^.]+)\.'
+      - store:
+          name: p
+          from:
+            stdout:
+              matches: '^[^.]+\.([^.]+)\.'
+      - store:
+          name: s
+          from:
+            stdout:
+              matches: '\.([^.]+)$'
+      - fixture:
+          file: token.jws
+          content: '.${p}.${s}'
+      - run:
+          command: jose jws parse token.jws
+      - assert:
+          exit_code: 1
+          stdout:
+            empty: true
+          stderr:
+            contains: failed to parse message
+
+  - name: parse rejects empty stdin
+    steps:
+      # An empty input is an error, not an empty payload.
+      - fixture:
+          file: token.jws
+          content: ''
+      - run:
+          command: jose jws parse -
+          stdin:
+            file: token.jws
+      - assert:
+          exit_code: 1
+          stdout:
+            empty: true
+          stderr:
+            contains: failed to parse message
+
+  - name: parse prints an unsecured token whose signature is empty
+    steps:
+      # parse does not verify, so alg none with an empty signature segment
+      # decodes. verify is what refuses it, below.
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.json
+          content: '{"sub":"alice"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
+      - assert:
+          exit_code: 0
+      - store:
+          name: h
+          from:
+            stdout:
+              matches: '^([^.]+)\.'
+      - store:
+          name: p
+          from:
+            stdout:
+              matches: '^[^.]+\.([^.]+)\.'
+      - store:
+          name: s
+          from:
+            stdout:
+              matches: '\.([^.]+)$'
+      - fixture:
+          file: token.jws
+          content: 'eyJhbGciOiJub25lIn0.${p}.'
+      - run:
+          command: jose jws parse token.jws
+      - assert:
+          exit_code: 0
+          stdout:
+            equals: '{"sub":"alice"}'
+      - run:
+          command: jose jws parse -a token.jws
+      - assert:
+          exit_code: 0
+          stdout:
+            contains:
+              - '"alg": "none"'
+              - '"signature": ""'
+
+  - name: parse prints a payload that is not JSON
+    steps:
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.txt
+          content: 'Hello, JOSE!'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk --output token.jws payload.txt
+      - assert:
+          exit_code: 0
+      - run:
+          command: jose jws parse token.jws
+      - assert:
+          exit_code: 0
+          stdout:
+            equals: 'Hello, JOSE!'
+      - run:
+          command: jose jws parse -a token.jws
+      - assert:
+          exit_code: 0
+          stdout:
+            contains: 'Payload: Hello, JOSE!'
+
+  - name: parse prints a payload with non-ASCII text unchanged
+    steps:
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.txt
+          content: '{"name":"日本語 😀"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk --output token.jws payload.txt
+      - assert:
+          exit_code: 0
+      - run:
+          command: jose jws parse token.jws
+      - assert:
+          exit_code: 0
+          stdout:
+            equals: '{"name":"日本語 😀"}'
+      - run:
+          command: jose jws parse -a token.jws
+      - assert:
+          exit_code: 0
+          stdout:
+            contains: 'Payload: {"name":"日本語 😀"}'
+
+  - name: parse prints a payload that is a JSON array
+    steps:
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.txt
+          content: '[1,"two",{"three":3}]'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk --output token.jws payload.txt
+      - assert:
+          exit_code: 0
+      - run:
+          command: jose jws parse token.jws
+      - assert:
+          exit_code: 0
+          stdout:
+            equals: '[1,"two",{"three":3}]'
+      - run:
+          command: jose jws parse -a token.jws
+      - assert:
+          exit_code: 0
+          stdout:
+            contains: 'Payload: [1,"two",{"three":3}]'
+
+  # --------------------------------------------- verify: tampered tokens
+
+  - name: verify accepts the token the tampering cases start from
+    steps:
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.json
+          content: '{"sub":"alice"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
+      - assert:
+          exit_code: 0
+      - store:
+          name: h
+          from:
+            stdout:
+              matches: '^([^.]+)\.'
+      - store:
+          name: p
+          from:
+            stdout:
+              matches: '^[^.]+\.([^.]+)\.'
+      - store:
+          name: s
+          from:
+            stdout:
+              matches: '\.([^.]+)$'
+      - fixture:
+          file: token.jws
+          content: '${h}.${p}.${s}'
+      - run:
+          command: jose jws verify --algorithm HS256 --key oct.jwk token.jws
+      - assert:
+          exit_code: 0
+          stdout:
+            equals: '{"sub":"alice"}'
+
+  - name: verify detects a replaced payload
+    steps:
+      # The payload says mallory; the signature was made over alice.
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.json
+          content: '{"sub":"alice"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
+      - assert:
+          exit_code: 0
+      - store:
+          name: h
+          from:
+            stdout:
+              matches: '^([^.]+)\.'
+      - store:
+          name: p
+          from:
+            stdout:
+              matches: '^[^.]+\.([^.]+)\.'
+      - store:
+          name: s
+          from:
+            stdout:
+              matches: '\.([^.]+)$'
+      - fixture:
+          file: token.jws
+          content: '${h}.eyJzdWIiOiJtYWxsb3J5In0.${s}'
+      - run:
+          command: jose jws verify --algorithm HS256 --key oct.jwk token.jws
+      - assert:
+          exit_code: 1
+          stdout:
+            empty: true
+          stderr:
+            contains: failed to verify jws message
+
+  - name: verify detects a replaced signature
+    steps:
+      # A well-formed signature of the same length, made with the same key over
+      # another message.
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.json
+          content: '{"sub":"alice"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
+      - assert:
+          exit_code: 0
+      - store:
+          name: h
+          from:
+            stdout:
+              matches: '^([^.]+)\.'
+      - store:
+          name: p
+          from:
+            stdout:
+              matches: '^[^.]+\.([^.]+)\.'
+      - store:
+          name: s
+          from:
+            stdout:
+              matches: '\.([^.]+)$'
+      - fixture:
+          file: mallory.json
+          content: '{"sub":"mallory"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk mallory.json
+      - assert:
+          exit_code: 0
+      - store:
+          name: other
+          from:
+            stdout:
+              matches: '\.([^.]+)$'
+      - fixture:
+          file: token.jws
+          content: '${h}.${p}.${other}'
+      - run:
+          command: jose jws verify --algorithm HS256 --key oct.jwk token.jws
+      - assert:
+          exit_code: 1
+          stdout:
+            empty: true
+          stderr:
+            contains: failed to verify jws message
+
+  - name: verify refuses a token whose alg differs from --algorithm
+    steps:
+      # The key and the signature are right; only the algorithm the caller
+      # expects differs.
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.json
+          content: '{"sub":"alice"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
+      - assert:
+          exit_code: 0
+      - store:
+          name: h
+          from:
+            stdout:
+              matches: '^([^.]+)\.'
+      - store:
+          name: p
+          from:
+            stdout:
+              matches: '^[^.]+\.([^.]+)\.'
+      - store:
+          name: s
+          from:
+            stdout:
+              matches: '\.([^.]+)$'
+      - fixture:
+          file: token.jws
+          content: '${h}.${p}.${s}'
+      - run:
+          command: jose jws verify --algorithm HS384 --key oct.jwk token.jws
+      - assert:
+          exit_code: 1
+          stdout:
+            empty: true
+          stderr:
+            contains:
+              - failed to verify jws message
+              - HS384
+
+  - name: verify refuses an unsecured token
+    steps:
+      - fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.json
+          content: '{"sub":"alice"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk payload.json
+      - assert:
+          exit_code: 0
+      - store:
+          name: h
+          from:
+            stdout:
+              matches: '^([^.]+)\.'
+      - store:
+          name: p
+          from:
+            stdout:
+              matches: '^[^.]+\.([^.]+)\.'
+      - store:
+          name: s
+          from:
+            stdout:
+              matches: '\.([^.]+)$'
+      - fixture:
+          file: token.jws
+          content: 'eyJhbGciOiJub25lIn0.${p}.'
+      - run:
+          command: jose jws verify --algorithm HS256 --key oct.jwk token.jws
+      - assert:
+          exit_code: 1
+          stdout:
+            empty: true
+          stderr:
+            contains: failed to verify jws message

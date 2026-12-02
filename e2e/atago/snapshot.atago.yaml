@@ -128,3 +128,62 @@ scenarios:
           exit_code: 0
           stdout:
             snapshot: snapshots/jws_parse_all.txt
+
+  - name: jws sign writes the same token for HS384, HS512 and RS256 with fixed keys
+    steps:
+      # HMAC is deterministic, and so is RS256 (RSASSA-PKCS1-v1_5), so a fixed key
+      # and payload pin the whole token. A change to the header layout, the
+      # payload encoding or the signing input shows up as a diff here.
+      - *payload
+      - fixture:
+          file: oct384.jwk
+          content: |
+            {
+                "alg": "HS384",
+                "k": "z456ZhKO0ted4oirXxHFvNJQWELvmjDmigpdujh5OnQEyW3XYaGdcbFqkn1XK0UH",
+                "kid": "hs-384",
+                "kty": "oct"
+            }
+      - fixture:
+          file: oct512.jwk
+          content: |
+            {
+                "alg": "HS512",
+                "k": "r-KwYFfkxccQwFcduaWova57Kndn2Vumm3K_KJR4nWWz6m0rFJX9Fzx4bUxHQBWNo-ojOsGpvT9ptdAhz9AIZw",
+                "kid": "hs-512",
+                "kty": "oct"
+            }
+      - fixture:
+          file: rsa.jwk
+          content: |
+            {
+                "alg": "RS256",
+                "d": "F9EYsETOx1iKA4-CzgQ-sOhk7szNfYUdQEq1EbUN125pmSmMzT3C7m1igoX9uWNhtLvt_k51iFxEx093ksMOGuscYHOCQxvpL8opLzm2VeQPIl4Geyz_uCytr1Yfy35C5GfSeYf-0ZeEJnny26Ett-TBRN2ELZ4Yz_OVBr-qoXk_rYgX_R9GsrSXaMS5bOkevth0gehe35oR9X_UfoNv9Myyf05EjYL5Ghm--VY4Uy1opfEYwDXujjoqHbBfmm2Y5ov7MOUTKBIv9BgEd7rjhz_7NNzzvGZfM0cMPbVfGb4QWOvxuGLeW0SVNum4jllNQuZvQR6V6afExpCIsF4LgQ",
+                "dp": "OvHVMD5FTXG05iYDP5zR0ZYBdGf7p0aBxvirZGh2pqmW7lDFNmuhTaGVdkq-JY-uCfUl5_j0K4Mwg-3tOpkVIE-PlgqxLd5jMuAOIWicaJw73WTE-pc1YwlObuHTfeEbuK0Szdx5vCUqrnP3bh9-kg1bzXn_b-6TN-9-PjHIiW0",
+                "dq": "aE2IEaL8pUkn_d6mdzSmuBpUlhOFqsEI4LNEZBjQErHa23y68oCVLJDLoDt0gZ-C_ZCSbyk4kc3WtSjEoiqndw4I24P1ZWf69O44GiifT9MBc3dKs9ePLtyN408xSQhkx-ibENUEChNJKNJrrOd9PE5BzOXFQWbqjlyBbcmVolE",
+                "e": "AQAB",
+                "kid": "rs-1",
+                "kty": "RSA",
+                "n": "m7beu34I5DJLfrX_hzqNg41TvxLn82Y5wN4EZzsIsg_2Yvdd85pCGVesOw7rwesI_hnQC1nKPIWLoojb5OTZVW63w-4XDTvEo_EcOupH6CgsS4Wj4xOwCvDTkCK14HyWcKTZa4erqSA5J8q1kcafl92AWQxJBMHZijm-EUgoEubTLYMdTlm5Me9Qt43MQ2gR9wwZsrWBQEpbqMsL4r3WvlSPMn5L3QiYS5zLWCngtohc6yUzX4cIjydB2anNG2tw8VC8FsZHBXR86o1W3hkF5SroVgH-YyQ_KjzBq7KRfAzAUkh2ecZT8dVENhTvAcFBYpzWlp0HCNWZ2Vs47BH2IQ",
+                "p": "xBqrLcbC9L72KRPwvQI3AKkWCGnw1mc5f6lS_aVbSFl7eEUurr_jolA5EzJ3sXp6aedH11XCfCbHeIOHxYzHDveDNhQHcNXD5hpk5Ae3jXB0-z0mKOL0X0RCR6k4aPXLFEU71LB5ivKPcLgYCwGbgyM0AZU209QDDC-k5Zs3O-U",
+                "q": "y0YhjOtPke8cCaxLE0yRaIuu4dL2FyH69VfjrQfbi--o4_OgA2Bf1mODxLxYCqCh-eBFLqXk3GQQtbn6DdG6KKnLBwKIy6KUZM0YFuePJxYGkNRpM3LaYZfFxum263VfCg8v6PrUepb_8J6AEiw7Gn0EQbWnzuJXML6e2VHohY0",
+                "qi": "G0oaJAwpScP52QxbsYBp5lK8y36s-qtQLdqJB04bdlfKN_9acyBZr5XcYhNQqkQx-Gh8MQ3K7eRGiz_PNemh6wCrguenrXKZkIz_wsbDhTsuKxfinx00PsN0__GqFQcO9StgeuqLwXShbWkBec2A-kd93IEaJ0Y1OLieyTqGwX4"
+            }
+      - run:
+          command: jose jws sign --algorithm HS384 --key oct384.jwk payload.json
+      - assert:
+          exit_code: 0
+          stdout:
+            snapshot: snapshots/jws_sign_hs384.txt
+      - run:
+          command: jose jws sign --algorithm HS512 --key oct512.jwk payload.json
+      - assert:
+          exit_code: 0
+          stdout:
+            snapshot: snapshots/jws_sign_hs512.txt
+      - run:
+          command: jose jws sign --algorithm RS256 --key rsa.jwk payload.json
+      - assert:
+          exit_code: 0
+          stdout:
+            snapshot: snapshots/jws_sign_rs256.txt

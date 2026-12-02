@@ -84,6 +84,19 @@ scenarios:
               path: "$.keys[0].kid"
               equals: key-1
 
+  - name: "reference: the jwk thumbprint example"
+    steps:
+      - fixture:
+          file: key.jwk
+          content: '{"kty":"OKP","crv":"Ed25519","x":"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}'
+      - run:
+          shell: true
+          command: jose jwk thumbprint key.jwk
+      - assert:
+          exit_code: 0
+          stdout:
+            equals: "kPrK_qmxVWaYVA9wwBF6Iuo3vVzz7TxHCTwXBygrS4k\n"
+
   - name: "reference: the jws parse example"
     steps:
       - run:

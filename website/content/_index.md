@@ -50,6 +50,7 @@ adds the client metadata, a client assertion, and key rotation.
 |:--|:--|
 | Generate an RSA, EC, OKP, or oct key | `jose jwk generate` |
 | Turn private keys into a publishable JWKS | `jose jwk public` |
+| Compute the RFC 7638 thumbprint of a key | `jose jwk thumbprint` |
 | Sign a payload or a JWT | `jose jws sign` |
 | Verify a signature against a key or a JWKS | `jose jws verify` |
 | Decode a token without a key | `jose jws parse` |

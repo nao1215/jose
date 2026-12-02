@@ -80,6 +80,7 @@ A Bluesky / AT Protocol OAuth confidential client needs exactly this for
 |:--|:--|
 | Generate an RSA, EC, OKP, or oct key, optionally with `kid`, `alg`, and `use` | `jose jwk generate` |
 | Turn private keys (JWK or PEM) into a publishable JWKS | `jose jwk public` |
+| Compute the RFC 7638 thumbprint of a key, for a `kid` | `jose jwk thumbprint` |
 | Sign a payload or a JWT | `jose jws sign` |
 | Verify against a key or a JWKS, by algorithm or by `kid` | `jose jws verify` |
 | Decode a token without a key | `jose jws parse` |

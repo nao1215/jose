@@ -7,6 +7,10 @@ and per-release binaries and notes are published from git tags by GoReleaser.
 
 ## [Unreleased]
 
+### Added
+
+- `jose jwk thumbprint` prints the RFC 7638 JWK thumbprint (SHA-256, base64url) of each key in a JWK, a JWK Set or a PEM file, one per line. A private key and its public key give the same value, so it can be used as a `kid`. It takes `--key-format`/`-F` and `--output`/`-o` like `jose jwk public`.
+
 ### Changed
 
 - Mutation testing runs with gomagi instead of gremlins and mutates every package on every pull request that touches Go code, in under a minute.
