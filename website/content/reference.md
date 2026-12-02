@@ -70,6 +70,23 @@ as a PEM key made by openssl. They may replace what the key already carries,
 but the result must be consistent: `--alg ES256` on a key that says
 `"use":"enc"` is rejected.
 
+## jose jwk thumbprint
+
+Prints the RFC 7638 thumbprint of each key, one per line: the SHA-256 hash of
+the key's required members, base64url-encoded without padding. A private key
+and its public key have the same thumbprint, so it works as a `kid` that does
+not depend on which half is at hand. Several files and JWK Sets are read in
+order. An empty JWK Set is rejected.
+
+```shell
+jose jwk thumbprint key.jwk
+```
+
+| Flag | Meaning |
+|:--|:--|
+| `--key-format`, `-F` | Format of the input keys: `json` (default) or `pem`. |
+| `--output`, `-o` | Output file. Default standard output. |
+
 ## jose jws sign
 
 Signs a payload into a compact JWS. When the key has a `kid`, it is copied into

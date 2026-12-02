@@ -26,6 +26,7 @@ func newJWKCmd() *cobra.Command {
 
 	cmd.AddCommand(newJWKGenerateCmd())
 	cmd.AddCommand(newJWKPublicCmd())
+	cmd.AddCommand(newJWKThumbprintCmd())
 	return cmd
 }
 
