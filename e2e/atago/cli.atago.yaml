@@ -261,3 +261,224 @@ scenarios:
           exit_code: { not: 0 }
           stderr:
             empty: false
+
+  # ---------------------------------------------------------------- short flags
+  # Each short flag must mean what its long form means. The jwa listings and an
+  # HMAC token are deterministic, so their short and long runs are compared byte
+  # for byte; generated keys are random, so for them the shape is checked.
+  - name: jwa short flags print the same listings as the long flags
+    steps:
+      - run:
+          command: jose jwa --signature
+          stdout_to: long-s.txt
+      - run:
+          command: jose jwa -s
+          stdout_to: short-s.txt
+      - assert:
+          exit_code: 0
+          file:
+            path: short-s.txt
+            equals_file: long-s.txt
+      - run:
+          command: jose jwa --key-type
+          stdout_to: long-k.txt
+      - run:
+          command: jose jwa -k
+          stdout_to: short-k.txt
+      - assert:
+          exit_code: 0
+          file:
+            path: short-k.txt
+            equals_file: long-k.txt
+      - run:
+          command: jose jwa --elliptic-curve
+          stdout_to: long-e.txt
+      - run:
+          command: jose jwa -e
+          stdout_to: short-e.txt
+      - assert:
+          exit_code: 0
+          file:
+            path: short-e.txt
+            equals_file: long-e.txt
+      - run:
+          command: jose jwa --key-encryption
+          stdout_to: long-K.txt
+      - run:
+          command: jose jwa -K
+          stdout_to: short-K.txt
+      - assert:
+          exit_code: 0
+          file:
+            path: short-K.txt
+            equals_file: long-K.txt
+      - run:
+          command: jose jwa --content-encryption
+          stdout_to: long-c.txt
+      - run:
+          command: jose jwa -c
+          stdout_to: short-c.txt
+      - assert:
+          exit_code: 0
+          file:
+            path: short-c.txt
+            equals_file: long-c.txt
+
+  - name: jws sign, verify and parse short flags match the long flags
+    steps:
+      - &shortoct
+        fixture:
+          file: oct.jwk
+          content: '{"kty":"oct","k":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA","alg":"HS256","kid":"my-key"}'
+      - fixture:
+          file: payload.json
+          content: '{"sub":"alice"}'
+      - run:
+          command: jose jws sign --algorithm HS256 --key oct.jwk --key-format json --header '{"typ":"JWT"}' --output long.jws payload.json
+      - assert:
+          exit_code: 0
+      - run:
+          command: jose jws sign -a HS256 -k oct.jwk -F json -H '{"typ":"JWT"}' -o short.jws payload.json
+      - assert:
+          exit_code: 0
+          file:
+            path: short.jws
+            equals_file: long.jws
+      - run:
+          command: jose jws verify -a HS256 -k oct.jwk -F json -o verified.json short.jws
+      - assert:
+          exit_code: 0
+          file:
+            path: verified.json
+            equals: '{"sub":"alice"}'
+      - run:
+          command: jose jws verify -m -k oct.jwk short.jws
+      - assert:
+          exit_code: 0
+          stdout:
+            equals: '{"sub":"alice"}'
+      - run:
+          command: jose jws parse --all short.jws
+          stdout_to: parse-long.txt
+      - run:
+          command: jose jws parse -a short.jws
+          stdout_to: parse-short.txt
+      - assert:
+          exit_code: 0
+          file:
+            path: parse-short.txt
+            equals_file: parse-long.txt
+
+  - name: jwk generate short flags set the type, curve, size, format, output and public half
+    steps:
+      - run:
+          command: jose jwk generate -t EC -c P-384 -O json -o ec.jwk
+      - assert:
+          exit_code: 0
+          stdout:
+            empty: true
+          file:
+            path: ec.jwk
+            json:
+              - path: $.kty
+                equals: EC
+              - path: $.crv
+                equals: P-384
+      - assert:
+          file:
+            path: ec.jwk
+            contains: '"d"'
+      - run:
+          command: jose jwk generate -t OKP -c Ed25519 -p
+      - assert:
+          exit_code: 0
+          stdout:
+            json:
+              - path: $.kty
+                equals: OKP
+              - path: $.crv
+                equals: Ed25519
+      - assert:
+          stdout:
+            not_contains: '"d"'
+      # 384 bits is 48 bytes, which base64url writes as 64 characters.
+      - run:
+          command: jose jwk generate -t oct -s 384
+      - assert:
+          exit_code: 0
+          stdout:
+            json:
+              path: $.k
+              length: 64
+      - run:
+          command: jose jwk generate -t EC -c P-256 -O pem
+      - assert:
+          exit_code: 0
+          stdout:
+            contains: "BEGIN EC PRIVATE KEY"
+
+  - name: jwk public and thumbprint short flags read PEM and write a file
+    steps:
+      - run:
+          command: jose jwk generate -t EC -c P-256 -O pem -o ec.pem
+      - assert:
+          exit_code: 0
+      - run:
+          command: jose jwk public -F pem -o pub.jwk ec.pem
+      - assert:
+          exit_code: 0
+          file:
+            path: pub.jwk
+            not_contains: '"d"'
+      - run:
+          command: jose jwk thumbprint --key-format pem --output long.txt ec.pem
+      - assert:
+          exit_code: 0
+      - run:
+          command: jose jwk thumbprint -F pem -o short.txt ec.pem
+      - assert:
+          exit_code: 0
+          file:
+            path: short.txt
+            equals_file: long.txt
+      # The public half has the same thumbprint as the private key it came from.
+      - run:
+          command: jose jwk thumbprint -o pub.txt pub.jwk
+      - assert:
+          exit_code: 0
+          file:
+            path: pub.txt
+            equals_file: short.txt
+
+  - name: jwe encrypt and decrypt short flags round-trip a message
+    steps:
+      - run:
+          command: jose jwk generate -t RSA -s 2048 -o rsa.jwk
+      - fixture:
+          file: message.txt
+          content: hello jose
+      - run:
+          command: jose jwe encrypt -K RSA-OAEP -c A256GCM -k rsa.jwk -F json -z -o message.jwe message.txt
+      - assert:
+          exit_code: 0
+      - run:
+          command: jose jwe decrypt -K RSA-OAEP -k rsa.jwk -F json -o plain.txt message.jwe
+      - assert:
+          exit_code: 0
+          file:
+            path: plain.txt
+            equals: hello jose
+
+  - name: the -h flag prints the same help as --help
+    steps:
+      - run:
+          command: jose jws sign --help
+          stdout_to: long.txt
+      - run:
+          command: jose jws sign -h
+          stdout_to: short.txt
+      - assert:
+          exit_code: 0
+          file:
+            path: short.txt
+            equals_file: long.txt
