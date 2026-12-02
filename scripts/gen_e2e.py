@@ -49,7 +49,7 @@ def jwe_family(title, keyencs, keygen_steps, compress=False):
 {rows}
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {steps}
       - run:
@@ -72,8 +72,8 @@ def yaml_scalar(s):
 GEN_RSA = "      - run:\n          command: jose jwk generate --type RSA --size 2048 --output key.jwk"
 GEN_EC = "      - run:\n          command: jose jwk generate --type EC --curve P-256 --output key.jwk"
 GEN_OCT256 = "      - run:\n          command: jose jwk generate --type oct --size 256 --output key.jwk"
-FIX_K128 = f"      - fixture:\n          file: key.jwk\n          content: '{K128}'"
-FIX_K192 = f"      - fixture:\n          file: key.jwk\n          content: '{K192}'"
+FIX_K128 = f"      - fixture:\n          path: key.jwk\n          content: '{K128}'"
+FIX_K192 = f"      - fixture:\n          path: key.jwk\n          content: '{K192}'"
 
 
 def gen_jwe():
@@ -103,7 +103,7 @@ def gen_jwe():
         out.append(f'''  - name: "jwe dir + {cenc} round-trips ({size}-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {keygen}
       - run:
@@ -140,7 +140,7 @@ def gen_jwe():
         out.append(f'''  - name: "jwe {ke} decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {keygen}
       - run:
@@ -158,7 +158,7 @@ def gen_jwe():
         out.append(f'''  - name: "compressed jwe dir + {cenc} round-trips ({size}-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {keygen}
       - run:
@@ -182,7 +182,7 @@ def gen_jwe():
         out.append(f'''  - name: "jwe {ke} does not decrypt under a different key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {keygen}
       - run:
@@ -209,7 +209,7 @@ def gen_jwe():
         out.append(f'''  - name: "jwe {ke} decrypts a ciphertext piped through stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {keygen}
       - run:
@@ -235,7 +235,7 @@ def gen_jwe():
         out.append(f'''  - name: "jwe {ke} encrypt writes only the ciphertext file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {keygen}
       - run:
@@ -251,7 +251,7 @@ def gen_jwe():
         out.append(f'''  - name: "jwe {ke} decrypt writes the plaintext to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {keygen}
       - run:
@@ -305,7 +305,7 @@ def gen_jws():
         out.append(f'''  - name: "jws {alg} signs and verifies from a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {gen}
       - run:
@@ -321,7 +321,7 @@ def gen_jws():
         out.append(f'''  - name: "jws {alg} signs from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {gen}
       - run:
@@ -339,7 +339,7 @@ def gen_jws():
         out.append(f'''  - name: "jws {alg} verifies from piped stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {gen}
       - run:
@@ -357,7 +357,7 @@ def gen_jws():
         out.append(f'''  - name: "jws {alg} verifies an inline token argument"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {gen}
       - run:
@@ -378,7 +378,7 @@ def gen_jws():
         out.append(f'''  - name: "jws {alg} parse prints the payload"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {gen}
       - run:
@@ -394,7 +394,7 @@ def gen_jws():
         out.append(f'''  - name: "jws {alg} verify fails with the wrong key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {gen}
 {gen2}
@@ -411,7 +411,7 @@ def gen_jws():
         out.append(f'''  - name: "jws {alg} sign writes only the token file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {gen}
       - run:
@@ -428,7 +428,7 @@ def gen_jws():
         out.append(f'''  - name: "jws {alg} parse --all shows the protected header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {gen}
       - run:
@@ -447,7 +447,7 @@ def gen_jws():
         out.append(f'''  - name: "jws {alg} verify writes the payload to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
 {gen}
       - run:
@@ -479,7 +479,7 @@ def gen_jws():
         out.append(f'''  - name: "jws {alg} round-trips with a PEM key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
       - run:
           command: jose jwk generate {flags} --output-format pem --output key.pem
@@ -507,7 +507,7 @@ def gen_jws():
         out.append(f'''  - name: "jws {signalg} token does not verify as {verifyalg}"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{PAYLOAD}'
       - run:
           command: jose jwk generate {flags} --output key.jwk

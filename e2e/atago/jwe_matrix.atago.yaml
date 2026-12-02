@@ -30,7 +30,7 @@ scenarios:
       - {ke: 'RSA1_5', cenc: A256GCM}
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -70,7 +70,7 @@ scenarios:
       - {ke: 'ECDH-ES+A256KW', cenc: A256GCM}
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -116,7 +116,7 @@ scenarios:
       - {ke: 'PBES2-HS512+A256KW', cenc: A256GCM}
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -144,10 +144,10 @@ scenarios:
       - {ke: 'A128GCMKW', cenc: A256GCM}
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODw"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption ${ke} --content-encryption ${cenc} --output c.jwe payload.json
@@ -173,10 +173,10 @@ scenarios:
       - {ke: 'A192GCMKW', cenc: A256GCM}
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYX"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption ${ke} --content-encryption ${cenc} --output c.jwe payload.json
@@ -208,7 +208,7 @@ scenarios:
       - {ke: 'RSA1_5', cenc: A256GCM}
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -248,7 +248,7 @@ scenarios:
       - {ke: 'ECDH-ES+A256KW', cenc: A256GCM}
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -294,7 +294,7 @@ scenarios:
       - {ke: 'PBES2-HS512+A256KW', cenc: A256GCM}
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -322,10 +322,10 @@ scenarios:
       - {ke: 'A128GCMKW', cenc: A256GCM}
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODw"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption ${ke} --content-encryption ${cenc} --compress --output c.jwe payload.json
@@ -351,10 +351,10 @@ scenarios:
       - {ke: 'A192GCMKW', cenc: A256GCM}
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYX"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption ${ke} --content-encryption ${cenc} --compress --output c.jwe payload.json
@@ -367,7 +367,7 @@ scenarios:
   - name: "jwe dir + A128CBC-HS256 round-trips (256-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -382,7 +382,7 @@ scenarios:
   - name: "jwe dir + A256GCM round-trips (256-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -397,7 +397,7 @@ scenarios:
   - name: "jwe dir + A192CBC-HS384 round-trips (384-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 384 --output key.jwk
@@ -412,7 +412,7 @@ scenarios:
   - name: "jwe dir + A256CBC-HS512 round-trips (512-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 512 --output key.jwk
@@ -427,10 +427,10 @@ scenarios:
   - name: "jwe dir + A128GCM round-trips (128-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODw"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption dir --content-encryption A128GCM --output c.jwe payload.json
@@ -443,10 +443,10 @@ scenarios:
   - name: "jwe dir + A192GCM round-trips (192-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYX"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption dir --content-encryption A192GCM --output c.jwe payload.json
@@ -459,7 +459,7 @@ scenarios:
   - name: "jwe RSA-OAEP decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -474,7 +474,7 @@ scenarios:
   - name: "jwe RSA-OAEP-256 decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -489,7 +489,7 @@ scenarios:
   - name: "jwe RSA1_5 decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -504,7 +504,7 @@ scenarios:
   - name: "jwe ECDH-ES decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -519,7 +519,7 @@ scenarios:
   - name: "jwe ECDH-ES+A128KW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -534,7 +534,7 @@ scenarios:
   - name: "jwe ECDH-ES+A192KW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -549,7 +549,7 @@ scenarios:
   - name: "jwe ECDH-ES+A256KW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -564,7 +564,7 @@ scenarios:
   - name: "jwe A256KW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -579,7 +579,7 @@ scenarios:
   - name: "jwe A256GCMKW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -594,7 +594,7 @@ scenarios:
   - name: "jwe PBES2-HS256+A128KW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -609,7 +609,7 @@ scenarios:
   - name: "jwe PBES2-HS384+A192KW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -624,7 +624,7 @@ scenarios:
   - name: "jwe PBES2-HS512+A256KW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -639,10 +639,10 @@ scenarios:
   - name: "jwe A128KW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODw"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption A128KW --content-encryption A128GCM --output c.jwe payload.json
@@ -655,10 +655,10 @@ scenarios:
   - name: "jwe A128GCMKW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODw"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption A128GCMKW --content-encryption A128GCM --output c.jwe payload.json
@@ -671,10 +671,10 @@ scenarios:
   - name: "jwe A192KW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYX"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption A192KW --content-encryption A192GCM --output c.jwe payload.json
@@ -687,10 +687,10 @@ scenarios:
   - name: "jwe A192GCMKW decrypts with the algorithm read from the header"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYX"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption A192GCMKW --content-encryption A192GCM --output c.jwe payload.json
@@ -703,7 +703,7 @@ scenarios:
   - name: "compressed jwe dir + A128CBC-HS256 round-trips (256-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -718,7 +718,7 @@ scenarios:
   - name: "compressed jwe dir + A256GCM round-trips (256-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -733,7 +733,7 @@ scenarios:
   - name: "compressed jwe dir + A192CBC-HS384 round-trips (384-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 384 --output key.jwk
@@ -748,7 +748,7 @@ scenarios:
   - name: "compressed jwe dir + A256CBC-HS512 round-trips (512-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 512 --output key.jwk
@@ -763,10 +763,10 @@ scenarios:
   - name: "compressed jwe dir + A128GCM round-trips (128-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODw"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption dir --content-encryption A128GCM --compress --output c.jwe payload.json
@@ -779,10 +779,10 @@ scenarios:
   - name: "compressed jwe dir + A192GCM round-trips (192-bit key)"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYX"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption dir --content-encryption A192GCM --compress --output c.jwe payload.json
@@ -795,7 +795,7 @@ scenarios:
   - name: "jwe RSA-OAEP does not decrypt under a different key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -812,7 +812,7 @@ scenarios:
   - name: "jwe ECDH-ES does not decrypt under a different key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -829,7 +829,7 @@ scenarios:
   - name: "jwe A256KW does not decrypt under a different key"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -846,7 +846,7 @@ scenarios:
   - name: "jwe RSA-OAEP decrypts a ciphertext piped through stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -863,7 +863,7 @@ scenarios:
   - name: "jwe ECDH-ES decrypts a ciphertext piped through stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -880,7 +880,7 @@ scenarios:
   - name: "jwe A256KW decrypts a ciphertext piped through stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -897,10 +897,10 @@ scenarios:
   - name: "jwe A128KW decrypts a ciphertext piped through stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODw"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption A128KW --content-encryption A256GCM --output c.jwe payload.json
@@ -915,10 +915,10 @@ scenarios:
   - name: "jwe A192KW decrypts a ciphertext piped through stdin"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - fixture:
-          file: key.jwk
+          path: key.jwk
           content: '{"kty":"oct","k":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYX"}'
       - run:
           command: jose jwe encrypt --key key.jwk --key-encryption A192KW --content-encryption A256GCM --output c.jwe payload.json
@@ -933,7 +933,7 @@ scenarios:
   - name: "jwe RSA-OAEP encrypt writes only the ciphertext file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -949,7 +949,7 @@ scenarios:
   - name: "jwe RSA-OAEP decrypt writes the plaintext to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type RSA --size 2048 --output key.jwk
@@ -965,7 +965,7 @@ scenarios:
   - name: "jwe ECDH-ES encrypt writes only the ciphertext file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -981,7 +981,7 @@ scenarios:
   - name: "jwe ECDH-ES decrypt writes the plaintext to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type EC --curve P-256 --output key.jwk
@@ -997,7 +997,7 @@ scenarios:
   - name: "jwe A256KW encrypt writes only the ciphertext file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk
@@ -1013,7 +1013,7 @@ scenarios:
   - name: "jwe A256KW decrypt writes the plaintext to a file"
     steps:
       - fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - run:
           command: jose jwk generate --type oct --size 256 --output key.jwk

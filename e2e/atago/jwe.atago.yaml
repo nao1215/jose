@@ -17,7 +17,7 @@ scenarios:
     steps:
       - &payload
         fixture:
-          file: payload.json
+          path: payload.json
           content: '{"sub":"alice"}'
       - &genec
         run:
@@ -156,7 +156,7 @@ scenarios:
     steps:
       - *genec
       - fixture:
-          file: bad.jwe
+          path: bad.jwe
           content: "this is not a jwe message"
       - run:
           command: jose jwe decrypt --key ec.jwk bad.jwe
