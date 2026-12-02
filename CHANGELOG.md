@@ -7,6 +7,8 @@ and per-release binaries and notes are published from git tags by GoReleaser.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-02
+
 ### Added
 
 - `jose jwk thumbprint` prints the RFC 7638 JWK thumbprint (SHA-256, base64url) of each key in a JWK, a JWK Set or a PEM file, one per line. A private key and its public key give the same value, so it can be used as a `kid`. It takes `--key-format`/`-F` and `--output`/`-o` like `jose jwk public`.
@@ -249,7 +251,8 @@ defaults explicit, and adds a thorough test suite.
 Pre-review development releases (0.0.1 through 0.0.8). See the git history and
 the [release page](https://github.com/nao1215/jose/releases) for details.
 
-[Unreleased]: https://github.com/nao1215/jose/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/nao1215/jose/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/nao1215/jose/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/nao1215/jose/compare/v0.4.3...v0.5.0
 [0.4.3]: https://github.com/nao1215/jose/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/nao1215/jose/compare/v0.4.1...v0.4.2
