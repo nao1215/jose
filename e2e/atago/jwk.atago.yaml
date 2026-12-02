@@ -297,3 +297,27 @@ scenarios:
           exit_code: 0
           stdout:
             empty: false
+
+  - name: writes an Ed25519 key as JSON to a file with -o
+    steps:
+      # --output-format json is the default, and naming it must not change what is
+      # written: a private OKP key carries kty, crv, x and d, and nothing goes to
+      # stdout when the key goes to a file.
+      - run:
+          command: jose jwk generate --type OKP --curve Ed25519 --output-format json -o private.jwk
+      - assert:
+          exit_code: 0
+          stdout:
+            empty: true
+          file:
+            path: private.jwk
+            json:
+              - path: $.kty
+                equals: OKP
+              - path: $.crv
+                equals: Ed25519
+              - path: $.x
+                length: 43
+              - path: $.d
+                length: 43
+
