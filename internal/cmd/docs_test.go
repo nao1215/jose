@@ -367,8 +367,9 @@ func TestReferenceListsEveryFlag(t *testing.T) {
 
 // TestSiteShellBlocksAreRun checks the README and the website pages other than
 // the cookbook the same way: each of their shell blocks must be run verbatim by
-// e2e/atago/site.atago.yaml. Install commands are exempt, since they install
-// software on the host, and so is the install page as a whole.
+// e2e/atago/site.atago.yaml. Install commands (Homebrew, the AUR, and go
+// install) are exempt, since they install software on the host, and so is the
+// install page as a whole.
 func TestSiteShellBlocksAreRun(t *testing.T) {
 	t.Parallel()
 
@@ -391,7 +392,8 @@ func TestSiteShellBlocksAreRun(t *testing.T) {
 			t.Errorf("%s has no shell block; drop it from this test or add one", page)
 		}
 		for _, block := range blocks {
-			if strings.HasPrefix(block, "brew install ") || strings.HasPrefix(block, "GOEXPERIMENT=jsonv2 go install ") {
+			if strings.HasPrefix(block, "brew install ") || strings.HasPrefix(block, "yay -S ") ||
+				strings.HasPrefix(block, "GOEXPERIMENT=jsonv2 go install ") {
 				// Installs software on the host; the install page's job.
 				continue
 			}
