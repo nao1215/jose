@@ -1,6 +1,6 @@
 ---
 title: Install
-description: Install jose with Homebrew, go install, a prebuilt binary, or a .deb/.rpm/.apk package.
+description: Install jose with Homebrew, the AUR, go install, a prebuilt binary, or a .deb/.rpm/.apk package.
 ---
 
 jose runs on Linux (the main target), macOS, and Windows. Unit tests and the
@@ -13,6 +13,26 @@ brew install nao1215/tap/jose
 ```
 
 The formula installs the prebuilt release binary.
+
+## Arch Linux (AUR)
+
+```shell
+yay -S jose-bin
+```
+
+[jose-bin](https://aur.archlinux.org/packages/jose-bin) on the AUR installs the
+prebuilt release binary. It is maintained by
+[Dominiquini](https://github.com/Dominiquini), not by this project, so report
+packaging problems on the AUR page.
+
+`yay` is an AUR helper and is not part of a base Arch install. Without one,
+build the package with `makepkg`:
+
+```shell
+git clone https://aur.archlinux.org/jose-bin.git
+cd jose-bin
+makepkg -si
+```
 
 ## go install
 

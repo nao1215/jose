@@ -1,5 +1,5 @@
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-2-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-3-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 [![CI](https://github.com/nao1215/jose/actions/workflows/unit_test.yml/badge.svg)](https://github.com/nao1215/jose/actions/workflows/unit_test.yml)
 [![E2E](https://github.com/nao1215/jose/actions/workflows/e2e_test.yml/badge.svg)](https://github.com/nao1215/jose/actions/workflows/e2e_test.yml)
@@ -33,6 +33,17 @@ Documentation: https://nao1215.github.io/jose/ ([cookbook](https://nao1215.githu
 ```shell
 brew install nao1215/tap/jose
 ```
+
+On Arch Linux, the community-maintained
+[jose-bin](https://aur.archlinux.org/packages/jose-bin) package on the AUR
+installs the release binary:
+
+```shell
+yay -S jose-bin
+```
+
+Without an AUR helper such as yay, build it with `makepkg` as shown on the
+[install page](https://nao1215.github.io/jose/install/#arch-linux-aur).
 
 Or build from source with Go 1.26.10 or later. jwx v4 uses `encoding/json/v2`,
 which Go 1.26 still keeps behind `GOEXPERIMENT=jsonv2`:
@@ -136,6 +147,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/e
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="http://www.elza.ru/"><img src="https://avatars.githubusercontent.com/u/20461314?v=4?s=64" width="64px;" alt="M.Onyshchuk"/><br /><sub><b>M.Onyshchuk</b></sub></a><br /><a href="https://github.com/nao1215/jose/issues?q=author%3Am-onyshchuk" title="Bug reports">🐛</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://debimate.jp/"><img src="https://avatars.githubusercontent.com/u/22737008?v=4?s=64" width="64px;" alt="CHIKAMATSU Naohiro"/><br /><sub><b>CHIKAMATSU Naohiro</b></sub></a><br /><a href="https://github.com/nao1215/jose/commits?author=nao1215" title="Code">💻</a> <a href="https://github.com/nao1215/jose/commits?author=nao1215" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://rafaeldominiquini.ddns.net/"><img src="https://avatars.githubusercontent.com/u/1180808?v=4?s=64" width="64px;" alt="Rafael Baboni Dominiquini"/><br /><sub><b>Rafael Baboni Dominiquini</b></sub></a><br /><a href="#platform-Dominiquini" title="Packaging/porting to new platform">📦</a></td>
     </tr>
   </tbody>
 </table>
