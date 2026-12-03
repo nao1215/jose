@@ -25,6 +25,15 @@ prebuilt release binary. It is maintained by
 [Dominiquini](https://github.com/Dominiquini), not by this project, so report
 packaging problems on the AUR page.
 
+`yay` is an AUR helper and is not part of a base Arch install. Without one,
+build the package with `makepkg`:
+
+```shell
+git clone https://aur.archlinux.org/jose-bin.git
+cd jose-bin
+makepkg -si
+```
+
 ## go install
 
 ```shell
