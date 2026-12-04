@@ -45,6 +45,17 @@ yay -S jose-bin
 Without an AUR helper such as yay, build it with `makepkg` as shown on the
 [install page](https://nao1215.github.io/jose/install/#arch-linux-aur).
 
+On Windows, install it with [Scoop](https://scoop.sh) from the
+[nao1215 bucket](https://github.com/nao1215/scoop-bucket):
+
+```shell
+scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
+```
+
+```shell
+scoop install jose
+```
+
 Or build from source with Go 1.26.10 or later. jwx v4 uses `encoding/json/v2`,
 which Go 1.26 still keeps behind `GOEXPERIMENT=jsonv2`:
 

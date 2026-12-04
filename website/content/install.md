@@ -1,6 +1,6 @@
 ---
 title: Install
-description: Install jose with Homebrew, the AUR, go install, a prebuilt binary, or a .deb/.rpm/.apk package.
+description: Install jose with Homebrew, the AUR, Scoop, go install, a prebuilt binary, or a .deb/.rpm/.apk package.
 ---
 
 jose runs on Linux (the main target), macOS, and Windows. Unit tests and the
@@ -33,6 +33,19 @@ git clone https://aur.archlinux.org/jose-bin.git
 cd jose-bin
 makepkg -si
 ```
+
+## Scoop (Windows)
+
+```shell
+scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
+```
+
+```shell
+scoop install jose
+```
+
+The [nao1215 bucket](https://github.com/nao1215/scoop-bucket) installs the
+prebuilt release binary.
 
 ## go install
 
