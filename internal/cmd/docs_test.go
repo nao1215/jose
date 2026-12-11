@@ -394,7 +394,7 @@ func TestSiteShellBlocksAreRun(t *testing.T) {
 		for _, block := range blocks {
 			if strings.HasPrefix(block, "brew install ") || strings.HasPrefix(block, "yay -S ") ||
 				strings.HasPrefix(block, "scoop ") ||
-				strings.HasPrefix(block, "GOEXPERIMENT=jsonv2 go install ") {
+				strings.HasPrefix(block, "go install ") {
 				// Installs software on the host; the install page's job.
 				continue
 			}

@@ -26,10 +26,6 @@ description: Start-up, key generation, signing and verifying (JWS), and encrypti
 build:
   command: [go, build, -trimpath, -o, "${artifact}", .]
   cwd: ..
-  # jwx v4 uses encoding/json/v2, gated behind GOEXPERIMENT=jsonv2 on Go 1.26;
-  # the Makefile builds with it too.
-  env:
-    GOEXPERIMENT: jsonv2
 
 defaults:
   warmup: 2

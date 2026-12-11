@@ -20,10 +20,6 @@ on:
   schedule:
     - cron: "0 4 * * *"
 
-env:
-  # jwx v4 uses encoding/json/v2, gated behind this experiment on Go 1.26.
-  GOEXPERIMENT: jsonv2
-
 permissions:
   contents: read
 
@@ -47,7 +43,7 @@ jobs:
       fail-fast: false
       matrix:
         go:
-          - "1.26.10"
+          - "1.27.5"
           - "stable"
 
     steps:

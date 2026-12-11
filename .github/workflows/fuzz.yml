@@ -21,10 +21,6 @@ on:
   pull_request:
     branches: [main]
 
-env:
-  # jwx v4 uses encoding/json/v2, gated behind this experiment on Go 1.26.
-  GOEXPERIMENT: jsonv2
-
 # These jobs only read the checkout; nothing here publishes or writes back.
 permissions:
   contents: read

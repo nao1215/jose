@@ -50,13 +50,10 @@ prebuilt release binary.
 ## go install
 
 ```shell
-GOEXPERIMENT=jsonv2 go install github.com/nao1215/jose@latest
+go install github.com/nao1215/jose@latest
 ```
 
-Building from source needs Go 1.26.10 or newer. jose depends on jwx v4, which uses
-`encoding/json/v2`; on Go 1.26 that package is still behind
-`GOEXPERIMENT=jsonv2`, so the experiment must be set when building. The prebuilt
-binaries and packages need no such flag.
+Building from source needs Go 1.27.5 or newer.
 
 ## Prebuilt binaries and packages
 

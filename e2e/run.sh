@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 #
-# run.sh builds jose from this checkout (jwx v4 needs GOEXPERIMENT=jsonv2) and
-# runs the atago end-to-end suite (e2e/atago/*.atago.yaml) against the real
-# binary.
+# run.sh builds jose from this checkout and runs the atago end-to-end suite
+# (e2e/atago/*.atago.yaml) against the real binary.
 #
 # The test DEFINITIONS are atago YAML — this script is only the environment
 # bootstrap (a plain shell program, not a test framework). The specs are fully
@@ -41,12 +40,12 @@ MINGW* | MSYS* | CYGWIN*) BIN="jose.exe" ;;
 esac
 
 if [ "${COVER:-}" = "1" ]; then
-	echo "e2e: building coverage-instrumented jose (GOEXPERIMENT=jsonv2, -cover)..."
-	(cd "$REPO_ROOT" && env GOEXPERIMENT=jsonv2 CGO_ENABLED=0 \
+	echo "e2e: building coverage-instrumented jose (-cover)..."
+	(cd "$REPO_ROOT" && env CGO_ENABLED=0 \
 		go build -cover -covermode=atomic -coverpkg=./... -o "$TMP/bin/$BIN" main.go)
 else
-	echo "e2e: building jose (GOEXPERIMENT=jsonv2)..."
-	(cd "$REPO_ROOT" && env GOEXPERIMENT=jsonv2 CGO_ENABLED=0 go build -o "$TMP/bin/$BIN" main.go)
+	echo "e2e: building jose..."
+	(cd "$REPO_ROOT" && env CGO_ENABLED=0 go build -o "$TMP/bin/$BIN" main.go)
 fi
 
 # The cookbook and website specs run their recipes through a shell, because the

@@ -56,11 +56,10 @@ scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
 scoop install jose
 ```
 
-Or build from source with Go 1.26.10 or later. jwx v4 uses `encoding/json/v2`,
-which Go 1.26 still keeps behind `GOEXPERIMENT=jsonv2`:
+Or build from source with Go 1.27.5 or later:
 
 ```shell
-GOEXPERIMENT=jsonv2 go install github.com/nao1215/jose@latest
+go install github.com/nao1215/jose@latest
 ```
 
 Prebuilt binaries and .deb/.rpm/.apk packages are on the

@@ -6,14 +6,9 @@ repository all help.
 
 ## Development Environment
 
-- Go 1.26.10 or later (the version is pinned in `go.mod`)
+- Go 1.27.5 or later (the version is pinned in `go.mod`)
 - `make`
 - `git`
-
-jose depends on jwx v4, which uses `encoding/json/v2`. On Go 1.26 that package
-is gated behind `GOEXPERIMENT=jsonv2`, so the experiment must be set for every
-build and test. The `make` targets export it for you; when running `go`
-directly, prefix the command, for example `GOEXPERIMENT=jsonv2 go test ./...`.
 
 Optional tools used by the linter, coverage, end-to-end tests, and the demo are
 installed with:
@@ -86,7 +81,7 @@ on the reference page.
 GitHub Actions runs the following workflows, and every gate is reproducible
 locally with the `make` targets above:
 
-- `unit_test.yml`: run `GOEXPERIMENT=jsonv2 go test -race -count=1 ./...` on Linux, macOS, and Windows with the go.mod floor and the newest Go (`make test` runs the same tests without the race detector and writes the coverage report)
+- `unit_test.yml`: run `go test -race -count=1 ./...` on Linux, macOS, and Windows with the go.mod floor and the newest Go (`make test` runs the same tests without the race detector and writes the coverage report)
 - `gitleaks.yml`: scan pull requests and pushes to main for committed secrets
 - `e2e_test.yml`: run the atago end-to-end tests on Linux, macOS, and Windows (`make e2e`)
 - `website.yml`: build the website and, on main, publish it to GitHub Pages and check the live pages (`make website`)

@@ -7,10 +7,6 @@ on:
   pull_request:
     branches: [main]
 
-env:
-  # jwx v4 uses encoding/json/v2, gated behind this experiment on Go 1.26.
-  GOEXPERIMENT: jsonv2
-
 # These jobs only read the checkout; nothing here publishes or writes back.
 permissions:
   contents: read
@@ -27,8 +23,8 @@ jobs:
 
     # The matrix is the floor and the ceiling of the supported Go range on the
     # three operating systems GitHub hosts runners for. The floor is what
-    # go.mod declares (jwx v4 needs encoding/json/v2, which is gated behind
-    # GOEXPERIMENT=jsonv2 on Go 1.26), and running it here is the only place
+    # go.mod declares (jwx v4 needs encoding/json/v2, and 1.27.5 is the first
+    # release without GO-2026-7038), and running it here is the only place
     # that claim is checked. "stable" tracks the newest release, which is what
     # catches new vet checks and runtime behavior changes -- note it is
     # "stable" and not "1", because setup-go resolves "1" from its own
@@ -39,7 +35,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        go: ["1.26.10", "stable"]
+        go: ["1.27.5", "stable"]
 
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
