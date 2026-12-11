@@ -1,6 +1,6 @@
 # Benchmarks
 
-jose is measured the way a user runs it, one process per call from start to exit, with [himorime](https://github.com/nao1215/himorime). himorime builds jose (with `GOEXPERIMENT=jsonv2`, as the Makefile does), runs each command in interleaved rounds, and reports latency, CPU time, peak RSS and, for the large payloads, throughput.
+jose is measured the way a user runs it, one process per call from start to exit, with [himorime](https://github.com/nao1215/himorime). himorime builds jose, runs each command in interleaved rounds, and reports latency, CPU time, peak RSS and, for the large payloads, throughput.
 
 ```console
 $ go install github.com/nao1215/himorime@latest

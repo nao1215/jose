@@ -6,17 +6,15 @@ before:
   hooks:
     - go mod tidy
     #- go generate ./...
-    - sh -c 'GOROOT="$(go env GOROOT)" CGO_ENABLED=0 GOEXPERIMENT=jsonv2 GOOS=linux go-licenses save . --save_path=third_party_licenses/linux --force'
-    - sh -c 'GOROOT="$(go env GOROOT)" CGO_ENABLED=0 GOEXPERIMENT=jsonv2 GOOS=windows go-licenses save . --save_path=third_party_licenses/windows --force'
-    - sh -c 'GOROOT="$(go env GOROOT)" CGO_ENABLED=0 GOEXPERIMENT=jsonv2 GOOS=darwin go-licenses save . --save_path=third_party_licenses/darwin --force'
+    - sh -c 'GOROOT="$(go env GOROOT)" CGO_ENABLED=0 GOOS=linux go-licenses save . --save_path=third_party_licenses/linux --force'
+    - sh -c 'GOROOT="$(go env GOROOT)" CGO_ENABLED=0 GOOS=windows go-licenses save . --save_path=third_party_licenses/windows --force'
+    - sh -c 'GOROOT="$(go env GOROOT)" CGO_ENABLED=0 GOOS=darwin go-licenses save . --save_path=third_party_licenses/darwin --force'
 builds:
   - main: .
     ldflags:
       - -s -w -X 'github.com/nao1215/jose/internal/cmd.Version=v{{ .Version }}'
     env:
       - CGO_ENABLED=0
-      # jwx v4 uses encoding/json/v2, gated behind this experiment on Go 1.26.
-      - GOEXPERIMENT=jsonv2
     goos:
       - linux
       - windows

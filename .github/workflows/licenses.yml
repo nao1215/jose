@@ -79,7 +79,6 @@ jobs:
           CGO_ENABLED: "0"
           GOOS: ${{ matrix.goos }}
           IGNORED: ""
-          GOEXPERIMENT: "jsonv2"
         run: |
           GOROOT="$(go env GOROOT)"
           export GOROOT

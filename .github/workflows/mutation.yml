@@ -21,10 +21,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-env:
-  # jwx v4 uses encoding/json/v2, gated behind this experiment on Go 1.26.
-  GOEXPERIMENT: jsonv2
-
 jobs:
   mutation:
     name: Mutation testing

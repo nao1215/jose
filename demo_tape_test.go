@@ -62,7 +62,6 @@ func TestDemoTapesStillWork(t *testing.T) {
 			cmd.Dir = dir
 			cmd.Env = append(os.Environ(),
 				"PATH="+binDir+string(os.PathListSeparator)+os.Getenv("PATH"),
-				"GOEXPERIMENT=jsonv2",
 			)
 
 			if out, err := cmd.CombinedOutput(); err != nil {
@@ -108,7 +107,6 @@ func buildJoseForTape(t *testing.T) string {
 	}
 	binDir := t.TempDir()
 	build := exec.CommandContext(context.Background(), goBin, "build", "-o", filepath.Join(binDir, "jose"), ".")
-	build.Env = append(os.Environ(), "GOEXPERIMENT=jsonv2")
 	if out, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("go build failed: %v\n%s", err, out)
 	}

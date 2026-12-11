@@ -10,13 +10,7 @@
 # stay fast and unchanged. Everything lands under .coverage/ (gitignored) except
 # the final cover.out / cover.html, which are the same artifacts `make test`
 # already produces so octocov and local tooling need no changes.
-#
-# jwx v4 uses encoding/json/v2, still gated behind GOEXPERIMENT=jsonv2 on Go
-# 1.26, so every go invocation here (build AND test) must keep it set — the
-# Makefile exports it, and we set it defensively for direct invocations too.
 set -euo pipefail
-
-export GOEXPERIMENT="${GOEXPERIMENT:-jsonv2}"
 
 cd "$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 root="$(pwd)"

@@ -26,10 +26,6 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    env:
-      # jwx v4 uses encoding/json/v2, gated behind this experiment on Go 1.26.
-      # Without it autobuild cannot compile the tree.
-      GOEXPERIMENT: jsonv2
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -1,10 +1,6 @@
 name: reviewdog
 on: [pull_request]
 
-env:
-  # jwx v4 uses encoding/json/v2, gated behind this experiment on Go 1.26.
-  GOEXPERIMENT: jsonv2
-
 permissions:
   contents: read
 
@@ -36,7 +32,7 @@ jobs:
         with:
           # .golangci.yml uses the v2 configuration schema. Use the latest
           # release so the linter is built with a Go toolchain new enough for
-          # the module's go 1.26 directive.
+          # the module's go 1.27 directive.
           golangci_lint_version: latest
           reporter: github-pr-review
           level: warning

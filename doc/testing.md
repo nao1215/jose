@@ -4,17 +4,15 @@ How jose is tested, the command that runs each kind of test locally, and the CI 
 
 | Technique | Files | Local command | CI |
 |---|---|---|---|
-| Unit tests | `internal/cmd/*_test.go` | `make test` | `unit_test.yml` (Linux, macOS, Windows; Go 1.26.10 and stable; race detector) |
+| Unit tests | `internal/cmd/*_test.go` | `make test` | `unit_test.yml` (Linux, macOS, Windows; Go 1.27.5 and stable; race detector) |
 | End-to-end tests | `e2e/atago/*.atago.yaml` | `make e2e` | `e2e_test.yml` (Linux, macOS, Windows) |
 | Property-based tests | `internal/cmd/property_test.go` | `go test -run Property ./internal/cmd` | `unit_test.yml` |
 | Metamorphic tests | `internal/cmd/metamorphic_test.go` | `go test -run Metamorphic ./internal/cmd` | `unit_test.yml` |
 | Differential tests | `internal/cmd/differential_test.go` | `go test -run Differential ./internal/cmd` | `unit_test.yml` |
 | Snapshot tests | `e2e/atago/snapshot.atago.yaml`, `e2e/atago/snapshots/` | `make e2e` (`atago snapshot update e2e/atago/snapshot.atago.yaml` rewrites them) | `e2e_test.yml` |
 | Fuzzing | `internal/cmd/fuzz_test.go`, `internal/cmd/testdata/fuzz/` | `make test-fuzz FUZZ_TIME=1m` | `fuzz.yml` (20s per target on pull requests, 5m nightly) |
-| Mutation testing | `.github/workflows/mutation.yml` | `GOEXPERIMENT=jsonv2 gomagi run --workers 4 ./...` | `mutation.yml` (every package, on pull requests and weekly) |
+| Mutation testing | `.github/workflows/mutation.yml` | `gomagi run --workers 4 ./...` | `mutation.yml` (every package, on pull requests and weekly) |
 | Benchmarks | `bench/himorime.yaml` | `make bench`, `make bench-compare` | `bench.yml` (`himorime ci` against the base of the pull request) |
-
-Go 1.26 needs `GOEXPERIMENT=jsonv2` for jwx v4. The make targets set it; set it yourself when you run `go test` directly.
 
 ## Property-based tests
 

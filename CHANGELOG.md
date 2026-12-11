@@ -7,6 +7,10 @@ and per-release binaries and notes are published from git tags by GoReleaser.
 
 ## [Unreleased]
 
+### Changed
+
+- Building jose from source now needs Go 1.27.5 or later, and `GOEXPERIMENT=jsonv2` is no longer needed. jwx v4 uses `encoding/json/v2`, which has the advisory GO-2026-7038 (malformed JSON input can make decoding build a very large number of error values and use too much CPU and memory). The fix is only in Go 1.27.5. Go 1.26 does not get it because `encoding/json/v2` is still an experiment there. On Go 1.27 the package is part of the standard library. `go install github.com/nao1215/jose@latest` works without the environment variable, and the Makefile, CI, release build and docs no longer set it.
+
 ## [0.6.0] - 2026-12-02
 
 ### Added
