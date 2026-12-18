@@ -160,3 +160,39 @@ func TestCLIJWKThumbprint(t *testing.T) {
 		t.Errorf("file = %q, want %q", written, rfc7638Thumbprint+"\n")
 	}
 }
+
+func TestJWKThumbprintSetFromStdin(t *testing.T) {
+	withStdinPipe(t, `{"keys":[`+rfc8037Key+`,`+rfc7638Key+`]}`)
+	path := filepath.Join(t.TempDir(), "thumbprints")
+	cmd := newRootCmd()
+	cmd.SetArgs([]string{"jwk", "thumbprint", "-F", "json", "-o", path})
+	if err := cmd.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := rfc8037Thumbprint + "\n" + rfc7638Thumbprint + "\n"; string(got) != want {
+		t.Errorf("thumbprint lines = %q, want %q", got, want)
+	}
+}
+
+func TestJWKThumbprintEmptySetPreservesOutput(t *testing.T) {
+	t.Parallel()
+	path := writeFile(t, "kid.txt", rfc7638Thumbprint)
+	empty := writeFile(t, "empty.json", `{"keys":[]}`)
+	cmd := newRootCmd()
+	cmd.SetArgs([]string{"jwk", "thumbprint", "-o", path, empty})
+	const want = "failed to parse key: key set contains no keys"
+	if err := cmd.Execute(); err == nil || err.Error() != want {
+		t.Errorf("error = %v, want %q", err, want)
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(data) != rfc7638Thumbprint {
+		t.Error("failed thumbprint replaced the previous kid")
+	}
+}

@@ -1,8 +1,11 @@
 package cmd
 
 import (
+	"compress/gzip"
+	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -13,7 +16,9 @@ func TestManInstallsPagesToConfiguredDir(t *testing.T) {
 	manInstallDir = dst
 	defer func() { manInstallDir = orig }()
 
-	if err := man(nil, nil); err != nil {
+	cmd := newRootCmd()
+	cmd.SetArgs([]string{"man"})
+	if err := cmd.Execute(); err != nil {
 		t.Fatalf("man() failed: %v", err)
 	}
 	pages, err := filepath.Glob(filepath.Join(dst, "*.1.gz"))
@@ -22,6 +27,50 @@ func TestManInstallsPagesToConfiguredDir(t *testing.T) {
 	}
 	if len(pages) == 0 {
 		t.Error("man() installed no pages")
+	}
+	for _, tt := range []struct {
+		name string
+		want []string
+	}{
+		{"jose-man", []string{"Generate man-pages under /usr/share/man/man1", "sudo jose man"}},
+		{"jose-jwk-generate", []string{"Generate a private JWK", "elliptic curve for EC", "key size in bits", "key ID (kid)"}},
+		{"jose-jws-verify", []string{"Verify JWS messages", "At least one of the provided JWK must contain the same key ID"}},
+		{"jose-jwe-encrypt", []string{"Encrypt a payload into a JWE message", "Content encryption algorithm name", "Enable compression"}},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			f, err := os.Open(filepath.Join(dst, tt.name+".1.gz"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(func() {
+				if err := f.Close(); err != nil {
+					t.Error(err)
+				}
+			})
+			page, err := gzip.NewReader(f)
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(func() {
+				if err := page.Close(); err != nil {
+					t.Error(err)
+				}
+			})
+			if page.Name != tt.name {
+				t.Errorf("gzip name = %q, want %q", page.Name, tt.name)
+			}
+			body, err := io.ReadAll(page)
+			if err != nil {
+				t.Fatal(err)
+			}
+			// Roff escapes hyphens in the rendered manual.
+			content := strings.ReplaceAll(string(body), `\-`, "-")
+			for _, want := range tt.want {
+				if !strings.Contains(content, want) {
+					t.Errorf("installed page lacks %q", want)
+				}
+			}
+		})
 	}
 }
 

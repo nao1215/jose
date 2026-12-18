@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/lestrrat-go/jwx/v4/jwk"
+	"github.com/lestrrat-go/jwx/v4/jws"
 )
 
 // issueRSAPrivateJWK is the RSA private key reported in issue #54.
@@ -343,5 +344,29 @@ func TestNewJWSSignerMissingArgs(t *testing.T) {
 	}
 	if s.InputFilePath != "" {
 		t.Errorf("expected empty input path, got %q", s.InputFilePath)
+	}
+}
+
+func TestJWSSignWithProtectedHeaderAndVerifyFromStdin(t *testing.T) {
+	key := octKeyFileWithKid(t, "HS256", "signer-1")
+	payload := writeFile(t, "payload.txt", "signed payload")
+	token, code := runCLI(t, "jws", "sign", "-F", "json", "-a", "HS256", "-k", key, "-H", `{"typ":"JWT"}`, payload)
+	if code != 0 {
+		t.Fatalf("sign exit = %d", code)
+	}
+	msg, err := jws.Parse([]byte(token))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(msg.Signatures()) != 1 {
+		t.Fatalf("got %d signatures, want one", len(msg.Signatures()))
+	}
+	if typ, _ := msg.Signatures()[0].ProtectedHeaders().Type(); typ != "JWT" {
+		t.Errorf("protected typ = %q, want JWT", typ)
+	}
+	withStdinPipe(t, token)
+	out, code := runCLI(t, "jws", "verify", "-F", "json", "-k", key, "-m")
+	if code != 0 || out != "signed payload" {
+		t.Errorf("verify exit = %d, payload = %q", code, out)
 	}
 }
