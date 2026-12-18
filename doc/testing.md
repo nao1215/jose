@@ -11,7 +11,7 @@ How jose is tested, the command that runs each kind of test locally, and the CI 
 | Differential tests | `internal/cmd/differential_test.go` | `go test -run Differential ./internal/cmd` | `unit_test.yml` |
 | Snapshot tests | `e2e/atago/snapshot.atago.yaml`, `e2e/atago/snapshots/` | `make e2e` (`atago snapshot update e2e/atago/snapshot.atago.yaml` rewrites them) | `e2e_test.yml` |
 | Fuzzing | `internal/cmd/fuzz_test.go`, `internal/cmd/testdata/fuzz/` | `make test-fuzz FUZZ_TIME=1m` | `fuzz.yml` (20s per target on pull requests, 5m nightly) |
-| Mutation testing | `.github/workflows/mutation.yml` | `gomagi run --workers 4 ./...` | `mutation.yml` (every package, on pull requests and weekly) |
+| Mutation testing | `.github/workflows/mutation.yml` | `gomagi run --workers 4 --include-mutators all --min-score 80 ./...` | `mutation.yml` (every package with every kind of mutant, on pull requests and weekly) |
 | Benchmarks | `bench/himorime.yaml` | `make bench`, `make bench-compare` | `bench.yml` (`himorime ci` against the base of the pull request) |
 
 ## Property-based tests
@@ -36,11 +36,13 @@ The snapshots pin the whole output of the commands whose output depends only on 
 
 ## Mutation testing
 
-[gomagi](https://github.com/nao1215/gomagi) changes one expression at a time and checks that a test fails. Every pull request that touches Go code and the weekly run mutate every package; the full run takes under a minute on a 32-CPU machine with `--workers 4`. Install it with `go install github.com/nao1215/gomagi/cmd/gomagi@latest`.
+[gomagi](https://github.com/nao1215/gomagi) changes one expression at a time and checks that a test fails. Every pull request that touches Go code and the weekly run mutate every package with all 42 kinds of mutant (`--include-mutators all`); the full run takes about three minutes on 8 CPUs with `--workers 4`. The job fails below 80% and posts the report on the pull request. Install it with `go install github.com/nao1215/gomagi/cmd/gomagi@latest`.
 
 | Date | Killed | Lived | Not covered | Efficacy (killed / (killed + lived)) |
 |---|---|---|---|---|
 | 2026-11-19, gremlins v0.6.0 | 242 | 17 | 25 | 93.44% |
 | 2026-12-01, gomagi v0.1.0 | 276 | 23 | 2 | 92.31% |
+| 2026-12-18, gomagi v0.9.0, all kinds | 2396 | 631 | 181 | 79.15% |
+| 2026-12-18, gomagi v0.9.0, all kinds, with the tests of this change | 2586 | 481 | 141 | 84.32% |
 
-In the gremlins run, six of the 17 lived mutants negate the check of an output file's `Close` error, which no test can make fail on a regular file; four are in `man.go` (the man page directory and file checks) and one in `version.go` (the build information fallback), which need a real install. The CI job does not gate on the score; a drop below the recorded value is a reason to look at the new lived mutants.
+In the gremlins run, six of the 17 lived mutants negate the check of an output file's `Close` error, which no test can make fail on a regular file; four are in `man.go` (the man page directory and file checks) and one in `version.go` (the build information fallback), which need a real install. The CI job fails below 80%, the lowest gate these repositories use; a drop below the recorded value is a reason to look at the new lived mutants.

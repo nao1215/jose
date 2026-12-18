@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/lestrrat-go/jwx/v4/jwe"
 	"github.com/lestrrat-go/jwx/v4/jwk"
 )
 
@@ -302,5 +303,49 @@ func TestJWEEncryptDecryptViaBuffer(t *testing.T) {
 	}
 	if !bytes.Equal(plain, []byte("buffered")) {
 		t.Errorf("mismatch: %q", string(plain))
+	}
+}
+
+func TestJWECompressionFromStdin(t *testing.T) {
+	key := filepath.Join("testdata", "jwe", "ec.jwk")
+	const payload = "first line\nsecond line\n"
+	for _, tt := range []struct {
+		name     string
+		compress bool
+	}{
+		{"default", false},
+		{"deflate", true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			withStdinPipe(t, payload)
+			args := []string{"jwe", "enc", "-k", key, "-F", "json", "-K", "ECDH-ES", "-c", "A128GCM"}
+			if tt.compress {
+				args = append(args, "-z")
+			}
+			token, code := runCLI(t, args...)
+			if code != 0 {
+				t.Fatalf("encrypt exit = %d", code)
+			}
+			msg, err := jwe.Parse([]byte(token))
+			if err != nil {
+				t.Fatal(err)
+			}
+			zip, ok := msg.ProtectedHeaders().Compression()
+			if ok != tt.compress || (ok && zip.String() != "DEF") {
+				t.Errorf("zip = %v, present = %v, want DEF only when compression is enabled", zip, ok)
+			}
+			withStdinPipe(t, token)
+			path := filepath.Join(t.TempDir(), "plaintext")
+			if _, code := runCLI(t, "jwe", "dec", "-k", key, "-F", "json", "-K", "ECDH-ES", "-o", path); code != 0 {
+				t.Fatalf("decrypt exit = %d", code)
+			}
+			got, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(got) != payload {
+				t.Errorf("plaintext = %q, want %q", got, payload)
+			}
+		})
 	}
 }

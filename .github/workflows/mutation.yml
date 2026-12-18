@@ -1,8 +1,10 @@
 name: Mutation
 # Mutation testing rewrites one expression at a time and checks that a test
-# fails. gomagi runs every mutant of the module in under a minute, so every
-# pull request mutates every package, and the weekly run keeps the score
-# measured on main.
+# fails. gomagi makes every kind of mutant (--include-mutators all) and runs
+# every mutant of the module in about three minutes locally (8 CPUs, --workers
+# 4, gomagi v0.9.0, 2026-12-18), so every pull request mutates every package,
+# and the weekly run keeps the score measured on main. A score below 80% fails
+# the job; the report goes to the job summary and onto the pull request.
 on:
   schedule:
     - cron: '0 3 * * 0'
@@ -26,6 +28,9 @@ jobs:
     name: Mutation testing
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,11 +38,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
-      - uses: nao1215/setup-gomagi@9477e2d6387b7f41b36c6ec184284d5c1b5a9676 # v0.1.0
-      - run: gomagi run --workers 4 --output mutation.html ./...
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: nao1215/setup-gomagi@f5db839d04e988218eaf23a80469941bf6ed67cc # v0.2.0
+      - run: gomagi run --workers 4 --include-mutators all --min-score 80 --output report.md ./...
+      - uses: nao1215/setup-gomagi/comment@f5db839d04e988218eaf23a80469941bf6ed67cc # v0.2.0
         if: always()
-        with:
-          name: mutation-report
-          path: mutation.html
-          if-no-files-found: ignore

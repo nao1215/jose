@@ -1,8 +1,10 @@
 package cmd
 
 import (
+	"encoding/json"
 	"errors"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -270,5 +272,80 @@ func TestJWKGenerateUnsupportedOKPCurveErrorsAtGenerate(t *testing.T) {
 	g := &jwkGenerater{KeyType: "OKP", Curve: "X448", KeySize: 2048, OutputFormat: "json", Output: "-", KeySet: jwk.NewSet()}
 	if _, err := g.generateOKP(); err == nil {
 		t.Error("expected error generating OKP X448, got nil")
+	}
+}
+
+func TestJWKGenerateLabeledPublicSet(t *testing.T) {
+	t.Parallel()
+	path := filepath.Join(t.TempDir(), "keys.json")
+	cmd := newRootCmd()
+	cmd.SetArgs([]string{"jwk", "gen", "-t", "EC", "-c", "P-256", "-p", "-O", "json", "-o", path,
+		"--set", "--kid", "rotation-2", "--alg", "ES256", "--use", "sig"})
+	if err := cmd.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var set struct{ Keys []map[string]string }
+	if err := json.Unmarshal(data, &set); err != nil {
+		t.Fatal(err)
+	}
+	if len(set.Keys) != 1 {
+		t.Fatalf("got %d keys, want one public key", len(set.Keys))
+	}
+	key := set.Keys[0]
+	for field, want := range map[string]string{"kty": "EC", "crv": "P-256", "kid": "rotation-2", "alg": "ES256", "use": "sig"} {
+		if key[field] != want {
+			t.Errorf("%s = %q, want %q", field, key[field], want)
+		}
+	}
+	if _, ok := key["d"]; ok {
+		t.Error("public key set contains a private key")
+	}
+}
+
+func TestJWKGenerateInvalidOptionsPreserveOutput(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name string
+		args []string
+		want string
+	}{
+		{"missing type", nil, "key type is one of 'RSA', 'EC', 'OKP', 'oct'"},
+		{"missing OKP curve", []string{"-t", "OKP"}, "EC and OKP keys require --curve"},
+		{"unsupported EC curve", []string{"-t", "EC", "-c", "Ed25519"}, "invalid elliptic curve: EC supports P-256/P-384/P-521"},
+		{"unsupported OKP curve", []string{"-t", "OKP", "-c", "P-256"}, "invalid elliptic curve: OKP supports Ed25519/X25519"},
+		{"fractional byte", []string{"-t", "oct", "-s", "257"}, "key size must be in bits, a multiple of 8 and at least 256"},
+		{"symmetric public key", []string{"-t", "oct", "-p"}, "oct (symmetric) keys have no public key (do not use --public-key)"},
+		{"symmetric PEM", []string{"-t", "oct", "-O", "pem"}, "oct (symmetric) keys support only json output"},
+		{"X25519 PEM", []string{"-t", "OKP", "-c", "X25519", "-O", "pem"}, "OKP X25519 keys support only json output"},
+		{"unknown format", []string{"-t", "oct", "-O", "der"}, "invalid output format (only support json or pem)"},
+		{"algorithm on PEM", []string{"-t", "EC", "-c", "P-256", "-O", "pem", "--alg", "ES256"}, "--kid, --alg, --use, and --set need json output"},
+		{"unknown use", []string{"-t", "oct", "--use", "wrap"}, "key use is one of 'sig', 'enc'"},
+		{"unknown algorithm", []string{"-t", "oct", "--alg", "HS999"}, "unsupported key algorithm; the supported names can be checked with 'jose jwa -s' and 'jose jwa -K': input value=HS999"},
+		{"encryption algorithm for signing", []string{"-t", "oct", "--use", "sig", "--alg", "A256KW"}, "--use does not match --alg: A256KW is for enc"},
+		{"curve and algorithm disagree", []string{"-t", "EC", "-c", "P-256", "--alg", "ES512"}, "--alg does not match the key type: ES512 cannot be used with EC P-256"},
+		{"key too large for wrapping algorithm", []string{"-t", "oct", "-s", "256", "--alg", "A128KW"}, "--alg does not match the key type: A128KW cannot be used with oct"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			const original = "previous key"
+			path := writeFile(t, "key.jwk", original)
+			cmd := newRootCmd()
+			cmd.SetArgs(append([]string{"jwk", "generate", "-o", path}, tt.args...))
+			if err := cmd.Execute(); err == nil || !strings.Contains(err.Error(), tt.want) {
+				t.Errorf("error = %v, want %q", err, tt.want)
+			}
+			data, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(data) != original {
+				t.Error("invalid options overwrote the previous key")
+			}
+		})
 	}
 }
