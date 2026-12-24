@@ -88,3 +88,7 @@ locally with the `make` targets above:
 - `fuzz.yml`: run the fuzz targets briefly (`make test-fuzz`)
 - `reviewdog.yml`: comment on lint and misspell issues in pull requests
 - `release.yml`: build and publish release artifacts from git tags with GoReleaser
+
+## AI assistants
+
+You may use an LLM to write a contribution. Do not add a `Co-authored-by:` trailer or a "Generated with" line for an AI tool. A pull request that has one is closed, because it shows this file was not read.
